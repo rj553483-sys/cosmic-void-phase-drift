@@ -1,4 +1,4 @@
-# Evidence for Empirical Kinematic Signatures of Cosmic Void Boundaries
+# Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache_2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
