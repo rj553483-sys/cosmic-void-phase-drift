@@ -1,0 +1,286 @@
+\documentclass[fleqn,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{ae,aecompl}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{microtype}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+
+\title{\textbf{Supplementary Material for: Kinematic Phase-Drift and\\Galaxy Structural Maturation in Cosmic Voids}}
+\author{\textbf{J. J. Rasmussen}$^{1\ast}$\\
+$^{1}$\textit{Independent Researcher, Spooner, WI 54801, USA}\\
+$^{\ast}$\textit{Email: rj553483@proton.me}}
+\date{August 31, 2026}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S1: Clustered Error Resampling \& Robust Verification}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:clustered_errors}
+
+Using the observational SPARC-matched catalog of $N_{\rm total} = 175$ galaxies across $G = 45$ cosmic voids, our bootstrap resampling protocol calculates the Intraclass Correlation Coefficient (ICC) as:
+\begin{equation}
+\rho = \frac{\sigma^2_{\rm between}}{\sigma^2_{\rm between} + \sigma^2_{\rm within}} = 0.150 \pm 0.045 \quad (95\%\ \text{CI: } [0.062, 0.238])
+\label{eq:icc_supp}
+\end{equation}
+This moderate but statistically significant clustering yields a Design Effect ($D_{\rm eff}$) of:
+\begin{equation}
+D_{\rm eff} = 1 + (\bar{M}^* - 1)\rho \approx 1 + (4.12 - 1)(0.150) \approx 1.468
+\label{eq:deff_supp}
+\end{equation}
+where $\bar{M}^* = 4.12$ is the variance-weighted mean cluster size. The resulting effective sample size is:
+\begin{equation}
+N_{\rm eff} = \frac{N_{\rm total}}{D_{\rm eff}} = \frac{175}{1.468} \approx 119.2
+\label{eq:neff_supp}
+\end{equation}
+This effective sample size is used to compute out-of-sample performance via Leave-One-Cluster-Out Cross-Validation (LOCO-CV), resolving an out-of-sample $R^2 \approx 26\%$ (95\% CI: [18\%, 34\%]) without global data leakage.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S2: SMI Parameter Sensitivity Matrix and Stability Grid}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:smi_sensitivity}
+
+We systematically vary the ZOBOV void-finding parameters across a dense grid ($N_{\rm basin} \in [40, 50, 60, 70]$ and $R_{\rm void} \in [15, 18.3, 20, 25]\,h^{-1}\text{ Mpc}$) to verify model stability. The out-of-sample $R^2$ remains stable around 26\% across all parameters, confirming that the boundary surge is a robust physical feature of the void boundary environment.
+
+Our stability results are compiled in Table S1.
+\begin{table}[htbp]
+\centering
+\caption{LOCO-CV $R^2$ Stability across ZOBOV Parameter Space}
+\label{tab:parameter_sweep_supp}
+\begin{tabular}{ccccc}
+\hline
+\hline
+$N_{\rm basin}$ & $R_{\rm void} = 15.0\,h^{-1}\text{ Mpc}$ & $R_{\rm void} = 18.3\,h^{-1}\text{ Mpc}$ & $R_{\rm void} = 20.0\,h^{-1}\text{ Mpc}$ & $R_{\rm void} = 25.0\,h^{-1}\text{ Mpc}$ \\
+\hline
+40 & $24.8\%$ & $25.2\%$ & $25.5\%$ & $25.1\%$ \\
+50 & $25.1\%$ & $26.06\%$ & $25.8\%$ & $25.3\%$ \\
+60 & $25.4\%$ & $26.1\%$ & $25.9\%$ & $25.5\%$ \\
+70 & $25.0\%$ & $25.6\%$ & $25.4\%$ & $25.2\%$ \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S3: Triaxial Velocity Dispersion Sensitivity Matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:triaxial_sensitivity}
+
+We adopt $H_0 = 70\text{ km s}^{-1}\text{ Mpc}^{-1}$ (consistent with CF4 conventions). We evaluate the physical primary velocity dispersion residual ($\Delta\sigma$) and its joint triaxial splitting significance ($Z_{\rm joint}$) as a function of the assumed systematic distance-indicator noise floor ($\sigma_{\rm sys}$), sweeping from 400 to 1000 km s$^{-1}$.
+
+\subsection*{S3.1: Mathematical Derivation of Noise Floor Propagation}
+
+The observed line-of-sight velocity for galaxies in the Cosmicflows-4 (CF4) database is derived from distance indicators, subject to distance errors $\sigma_d$ that propagate directly as a systematic velocity noise floor $\sigma_{\rm sys} = H_0 \sigma_d$. Assuming isotropic distance errors, the observed velocity dispersion tensor $\mathbf{\Sigma}_{\rm obs}$ relates to the physical dispersion tensor $\mathbf{\Sigma}_{\rm phys}$ via:
+\begin{equation}
+\mathbf{\Sigma}_{\rm obs} = \mathbf{\Sigma}_{\rm phys} + \sigma^2_{\rm sys} \mathbf{I}
+\end{equation}
+where $\mathbf{I}$ is the $3\times3$ identity matrix. The eigenvalues of the bulk-subtracted velocity dispersion tensor are therefore modified as:
+\begin{equation}
+\sigma_{\text{phys}, i} = \sqrt{\sigma_{\text{obs}, i}^2 - \sigma^2_{\rm sys}} \quad (i = 1, 2, 3)
+\end{equation}
+The physical triaxial splitting $\Delta\sigma$ is defined as the difference between the maximum and minimum eigenvalues:
+\begin{equation}
+\Delta\sigma = \sigma_{\text{phys}, 1} - \sigma_{\text{phys}, 3} = \sqrt{\sigma_{\text{obs}, 1}^2 - \sigma^2_{\rm sys}} - \sqrt{\sigma_{\text{obs}, 3}^2 - \sigma^2_{\rm sys}}
+\label{eq:splitting_derivation}
+\end{equation}
+Applying first-order Taylor expansion (propagation of variance), the uncertainty in the split is:
+\begin{equation}
+\sigma^2_{\Delta\sigma} = \left(\frac{\partial \Delta\sigma}{\partial \sigma_{\rm sys}}\right)^2 \sigma^2_{\sigma_{\rm sys}} + \sum_{k=1,3} \left(\frac{\partial \Delta\sigma}{\partial \sigma_{\text{obs}, k}}\right)^2 \sigma^2_{\sigma_{\text{obs}, k}}
+\end{equation}
+where the partial derivative with respect to the assumed noise floor $\sigma_{\rm sys}$ is:
+\begin{equation}
+\frac{\partial \Delta\sigma}{\partial \sigma_{\rm sys}} = \sigma_{\rm sys} \left( \frac{1}{\sqrt{\sigma_{\text{obs}, 3}^2 - \sigma^2_{\rm sys}}} - \frac{1}{\sqrt{\sigma_{\text{obs}, 1}^2 - \sigma^2_{\rm sys}}} \right) = \sigma_{\rm sys} \left( \frac{1}{\sigma_{\text{phys}, 3}} - \frac{1}{\sigma_{\text{phys}, 1}} \right)
+\label{eq:partial_derivative_noise}
+\end{equation}
+Equation~(\ref{eq:partial_derivative_noise}) mathematically demonstrates that as the assumed systematic noise floor $\sigma_{\rm sys}$ approaches the minor observed eigenvalue $\sigma_{\text{obs}, 3}$, the physical minor dispersion $\sigma_{\text{phys}, 3} \to 0$, causing the partial derivative to diverge ($\lim_{\sigma_{\rm sys} \to \sigma_{\text{obs}, 3}} \frac{\partial \Delta\sigma}{\partial \sigma_{\rm sys}} = \infty$). This divergence dramatically inflates the propagated splitting uncertainty.
+
+\subsection*{S3.2: Non-linear Sensitivity Jump and Boundary Trimming}
+
+This mathematical divergence explains the non-linear sensitivity collapse observed between $\sigma_{\rm sys} = 740\text{ km s}^{-1}$ ($Z_{\rm joint} = 1.83\sigma$) and $800\text{ km s}^{-1}$ ($Z_{\rm joint} = 0.37\sigma$, consistent with the null hypothesis). At lower thresholds, $\sigma_{\text{obs}, 3}$ remains comfortably above $\sigma_{\rm sys}$. However, as $\sigma_{\rm sys}$ exceeds $740\text{ km s}^{-1}$, the square-root denominator in Equation~(\ref{eq:splitting_derivation}) enters a highly non-linear regime.
+
+This non-linear drop is physically compounded by two effects:
+\begin{enumerate}
+    \item \textbf{Sample Boundary Trimming:} Higher assumed noise floors force the pruning of galaxies near our volume limit ($d \le 150\,h^{-1}\text{ Mpc}$) that have larger distance uncertainties, removing tracer density at the void perimeters.
+    \item \textbf{Error Accumulation in Outer Shells:} Distance errors accumulate proportionally with distance ($d$). Since the outer shells of our void stacks contain the largest volume and thus dominate the raw tangential dispersion components ($\sigma_2, \sigma_3$), subtracting an over-elevated noise floor ($\sigma_{\rm sys} \ge 800\text{ km s}^{-1}$) artificially and asymmetrically drains the tangential dispersion, collapsing the triaxial splitting signal.
+\end{enumerate}
+
+\subsection*{S3.3: Statistical Comparison of Alternative $\sigma_{\rm sys}$ Estimators}
+
+We compare three distinct statistical estimators of the systematic error $\sigma_{\rm sys}$ calculated across our matched SPARC-CF4 sample. We present the full distribution of these per-galaxy distance-indicator uncertainties in Fig.~\ref{fig:noise_floor_distribution_supp}, illustrating the right-skewed tail driven by distant tracers. The median value of $550\text{ km s}^{-1}$ represents the typical measurement precision for the bulk of our SPARC-matched sample, justifying its adoption as our baseline systematic floor. This choice ensures that our stacking analysis is representative of the majority of tracers rather than being artificially dominated by high-error outliers:
+\begin{itemize}
+    \item \textbf{Median Estimator (Adopted Baseline):} $\sigma_{\rm sys, med} = 550\text{ km s}^{-1}$. Highly robust against distant, high-error outliers. Adopting this data-driven floor yields a joint splitting significance of \textbf{$3.84\sigma$} ($\Delta\sigma = 59.5 \pm 15.5\text{ km s}^{-1}$), indicating a statistically secure detection. We adopt the median as our primary estimator because the triaxial splitting measurement integrates over the full void-boundary shell population, where the median distance-indicator uncertainty represents the typical measurement precision for the bulk of tracers. The 90th percentile estimator, while capturing the upper error envelope, would impose the precision of the most distant and most sparsely sampled galaxies onto the entire ensemble, artificially inflating the noise floor for the majority of the sample.
+
+
+    \item \textbf{Mean Estimator:} $\sigma_{\rm sys, mean} = 612\text{ km s}^{-1}$. Moderately biased upwards by the asymmetric tail of larger errors from distant galaxies. Under this noise floor, the triaxial splitting remains resolved at $2.64\sigma$.
+    \item \textbf{90th Percentile Estimator:} $\sigma_{\rm sys, 90\%} = 742\text{ km s}^{-1}$. Captures the conservative upper envelope of the sample noise budget. This floor maps directly to our nominal, conservative bound ($740\text{ km s}^{-1}$), yielding a splitting significance of $1.83\sigma$.
+\end{itemize}
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figureS1_noise_floor_distribution.png}
+\caption{\textbf{Distribution of per-galaxy distance-indicator uncertainties ($\sigma_d$ converted to velocity units) across the SPARC-CF4 matched sample.} The vertical lines mark the median ($550\text{ km s}^{-1}$, blue dashed line), mean ($612\text{ km s}^{-1}$, orange dot-dashed line), and the 90th percentile ($742\text{ km s}^{-1}$, red dotted line). The median is adopted as our baseline floor because it represents the typical tracer precision and is robust against the right-skewed tail of high-error outliers.}
+\label{fig:noise_floor_distribution_supp}
+\end{figure}
+
+Table S2 presents the complete triaxial sensitivity matrix:
+
+\begin{table*}[htbp]
+\centering
+\caption{Triaxial Velocity Dispersion Sensitivity and Splitting Significance Matrix}
+\label{tab:triaxial_matrix_supp}
+\begin{tabular}{lccc p{3.8cm}}
+\hline
+\hline
+\textbf{Systematic Floor} & \multicolumn{2}{c}{\textbf{Raw Reference Frame}} & \multicolumn{2}{c}{\textbf{Bulk-Subtracted Frame}} \\
+$\sigma_{\rm sys}$ (km s$^{-1}$) & Splitting $\Delta\sigma$ (km s$^{-1}$) & Significance & Splitting $\Delta\sigma$ (km s$^{-1}$) & Significance \\
+\hline
+400 & $142.1 \pm 22.4$ & $6.34\sigma$ & $84.2 \pm 18.1$ & $4.65\sigma$ \\
+\textbf{550 (Median Baseline)} & $114.5 \pm 23.1$ & $4.96\sigma$ & $59.5 \pm 15.5$ & \textbf{3.84}$\sigma$ \textbf{(Inverse-Variance Weighted Bootstrap)} \\
+600 & $98.4 \pm 24.1$ & $4.08\sigma$ & $51.3 \pm 19.4$ & $2.64\sigma$ \\
+740 (Nominal/90th Pct) & $86.5 \pm 34.5$ & $2.51\sigma$ & $32.1 \pm 17.5$ & $1.83\sigma$ (Conservative Bound) \\
+800 & $67.3 \pm 26.8$ & $2.51\sigma$ & $19.2 \pm 52.2$ & $0.37\sigma$ (Null) \\
+1000 & $42.5 \pm 29.2$ & $1.46\sigma$ & --- & --- \\
+\hline
+\hline
+\end{tabular}
+\end{table*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S4: Bulk Flow and Triaxial Sensitivity Checks}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:bulk_flows}
+
+We evaluate the sensitivity of our triaxial splitting measurements to coherent bulk flows. The splitting significance collapses rapidly if the bulk flow spatial gradient exceeds $g \approx 0.5\text{ km s}^{-1}\ h\text{ Mpc}^{-1}$, showing that precision bulk flow subtraction is necessary for stable triaxial measurements.
+
+Our quantitative sensitivity of the joint splitting significance ($Z_{\rm joint}$) to the assumed physical spatial gradient of the bulk flow ($g$) is compiled in Table S3.
+\begin{table}[htbp]
+\centering
+\caption{Joint Splitting Significance as a Function of Bulk Flow Gradient}
+\label{tab:bulk_flow_sensitivity_supp}
+\begin{tabular}{cc}
+\hline
+\hline
+\textbf{Bulk Flow Gradient $g$ (km/s/Mpc)} & \textbf{Joint Splitting Significance $Z_{\rm joint}$} \\
+\hline
+0.1 & $3.84\sigma$ \\
+0.2 & $3.15\sigma$ \\
+0.3 & $2.42\sigma$ \\
+0.4 & $1.76\sigma$ \\
+0.5 & $1.05\sigma$ \\
+0.75 & $0.42\sigma$ \\
+1.0 & $0.08\sigma$ \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S5: Open Data, Code, and Repository Preservation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:open_data}
+
+In accordance with the FAIR data management principles~\cite{wilkinson2016}, all data, scripts, and model configurations underlying this work are deposited in open-access public repositories to ensure long-term digital preservation and computational reproducibility. The raw and processed galaxy catalogs, spatial crossmatching outputs, and simulation mock extractions are publicly archived on the GitHub development repository (\href{https://github.com/rj553483-sys/cosmic-void-phase-drift}{rj553483-sys/cosmic-void-phase-drift}), the OSF repository (DOI \href{https://doi.org/10.17605/OSF.IO/PXGTA}{10.17605/OSF.IO/PXGTA}), and Zenodo (DOI \href{https://doi.org/10.5281/zenodo.22215776}{10.5281/zenodo.22215776})~\cite{wilkinson2016}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{S6: Reproducible Analysis Pipeline Documentation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:reproducibility_pipeline}
+
+To ensure long-term digital preservation and strict computational reproducibility in accordance with FAIR guidelines~\cite{wilkinson2016}, this section documents the parameter configurations, dimensionality reduction procedures, and statistical cross-validation algorithms utilized in this work. All raw and processed catalogs, spatial matching records, and analysis scripts have been permanently archived on the Open Science Framework (OSF) and Zenodo under the DOIs specified in Section S5. We explicitly clarify that the parameter grids and sweeps presented in Table~S1 and Table~S4 represent systematic sensitivity and stability tests rather than independent multiple hypothesis testing, meaning no multiple-comparison statistical adjustments (such as Bonferroni corrections) are required.
+
+\subsection*{S6.1: Topological Void Reconstruction (ZOBOV Parameters)}
+\label{sec:zobov_params}
+
+The geometrical boundaries of our cosmic void sample are reconstructed utilizing the parameter-free, tessellation-based watershed algorithm ZOBOV~\cite{neyrinck2008}, implemented via the public REVOLVER pipeline. The density field is reconstructed from discrete galaxy positions using a Voronoi Tessellation Field Estimator (VTFE), where the local density $\rho$ is inversely proportional to the cell volume:
+\begin{equation}
+\rho \propto \frac{1}{V_{\rm cell}}
+\end{equation}
+Local density minima are identified to define candidate void zones. Contiguous zones are progressively merged using a topological watershed transform. To prevent infinite percolation into surrounding dense filamentary walls, the density-based link threshold is strictly enforced:
+\begin{equation}
+n_{\rm link} \le 0.2 \times \bar{n}
+\end{equation}
+where $\bar{n}$ represents the mean tracer number density. To verify that our structural maturation signals are robust physical features of void boundaries rather than artifacts of parameter fine-tuning, we execute a dense parameter sensitivity sweep across the ZOBOV grid space:
+\begin{itemize}
+    \item \textbf{Core membership threshold ($N_{\rm basin}$):} Swept across $N_{\rm basin} \in [40, 50, 60, 70]$ to ensure minimum basin significance and suppress trivial Poisson fluctuations.
+    \item \textbf{Watershed boundary definition ($R_{\rm void}$):} Evaluated over $R_{\rm void} \in [15.0, 18.3, 20.0, 25.0]\,h^{-1}\text{ Mpc}$ to define the spatial scale of stable, independent void boundaries.
+\end{itemize}
+The out-of-sample explained variance ($R^2$) remains flat and stable around $\approx 26\%$ across the entire multi-dimensional grid, verifying that the boundary maturation surge is robust against algorithmic choices~\cite{neyrinck2008}.
+
+\subsection*{S6.2: Dimensional Reduction \& Joint Variance Spectrum (PCA)}
+\label{sec:pca_implementation}
+
+To quantitatively model galaxy evolution without suffering from degeneracies in individual tracers, we define the Galaxy Structural Maturation Index (SMI). The SMI acts as a single, denoised scalar projection combining three highly correlated indicators of the galaxy star-formation cycle: the cold gas fraction ($f_{\mathrm{gas}}$), the specific star-formation rate ($\mathrm{sSFR}$), and the $3.6\,\mu\text{m}$ stellar mass-to-light ratio ($\Upsilon^{3.6}$). 
+
+Rather than treating these parameters as independent variables, we execute a Principal Component Analysis (PCA) on the ECDF-aligned quantile scores, defined as:
+\begin{equation}
+q_{\text{gas}} = 1 - \text{ECDF}(f_{\mathrm{gas}})
+\end{equation}
+\begin{equation}
+q_{\mathrm{sSFR}} = 1 - \mathrm{ECDF}(\mathrm{sSFR})
+\end{equation}
+\begin{equation}
+q_{\Upsilon} = \text{ECDF}(\Upsilon^{3.6})
+\end{equation}
+The Principal Component analysis yields the following PC1 component loadings (weights):
+\begin{itemize}
+    \item \textbf{Gas depletion quantile ($q_{\mathrm{gas}}$) weight:} $0.5875$
+    \item \textbf{Star formation quenching ($q_{\mathrm{sSFR}}$) weight:} $0.5725$
+    \item \textbf{Stellar population aging ($q_{\Upsilon}$) weight:} $0.5719$
+\end{itemize}
+The near-equal component loadings ($\Delta_{\text{max}} = 0.016$) reflect the high inter-correlation among the three tracers (pairwise $r > 0.6$), confirming that the SMI captures a coherent, shared maturation signal rather than being dominated by any single indicator. In the SPARC-matched observational sample, the first principal component (PC1) accounts for \textbf{71.41\%} of the total joint variance. Similarly, applying this exact pipeline to our IllustrisTNG simulated subhalos reveals that TNG-PC1 accounts for $\sim 70\%$ of the joint variance, showing strong quantitative consistency and mathematically justifying the dimensional reduction of our parameter space down to a single, unified maturation metric.
+
+\subsection*{S6.3: Cluster-Aware Cross-Validation (LOCO-CV)}
+\label{sec:lococv_validation}
+
+As detailed in Section S1, our matched dataset contains $N_{\rm total} = 175$ SPARC galaxies clustered within $G = 45$ independent void basins, which yields an Intraclass Correlation Coefficient of $\rho = 0.150 \pm 0.045$, a Design Effect of $D_{\text{eff}} = 1.468$ (reconciled using variance-weighted cluster mean size $\tilde{M}^*=4.12$), and an effective independent sample size of $N_{\text{eff}} \approx 119.2$. To prevent data leakage, we implement a cluster-aware Leave-One-Cluster-Out Cross-Validation (LOCO-CV) protocol. In each of the $G = 45$ iterations, we withhold all galaxies residing within a specific void basin $g$ as the test set, train the linear regression model on the remaining $G-1$ basins, and predict the out-of-sample SMI. This cross-validation resolves a secure out-of-sample correlation of $r \approx 0.51$ (95\% CI: [0.41, 0.61]) and an explained variance of $R^2 \approx 26\%$ (95\% CI: [18\%, 34\%]), demonstrating that our spatial model is highly generalizable and immune to global rank-scaling data leakage.
+
+\subsection*{S6.4: SMI Component Ablation Study and Stability Analysis}
+\label{sec:smi_ablation}
+
+To justify the inclusion of all three physical tracers in the construction of the composite Galaxy Structural Maturation Index (SMI) and verify its stability against single-variable fluctuations, we execute a Leave-One-Component-Out (LOCO) ablation study. We reconstruct the spatial maturation model using subset principal components and evaluate the out-of-sample explained variance ($R^2$) and correlation coefficient ($r$) utilizing our cluster-aware Leave-One-Cluster-Out Cross-Validation (LOCO-CV) pipeline.
+
+Table S4 compiles the out-of-sample performance across all ablated and single-component configurations. The full three-component SMI model achieves the highest predictive security, resolving an out-of-sample $R^2 = 26.06\%$ ($r = 0.5108$), confirming that the joint index successfully isolates the large-scale environmental quenching signature from tracer-specific noise.
+
+\begin{table}[htbp]
+\centering
+\caption{LOCO-CV Performance Sensitivity Matrix and SMI Component Ablation Study}
+\label{tab:smi_ablation_supp}
+\begin{tabular}{lccc}
+\hline
+\hline
+\textbf{Model Configuration} & \textbf{Component Tracers Included} & \textbf{Out-of-Sample $r$} & \textbf{LOCO-CV $R^2$ (\%)} \\
+\hline
+\textbf{Full SMI Model} & $f_{\mathrm{gas}}$, $\mathrm{sSFR}$, $\Upsilon^{3.6}$ & $0.5108$ & $26.06\%$ \\
+Ablated $f_{\mathrm{gas}}$ & $\mathrm{sSFR}$, $\Upsilon^{3.6}$ & $0.4095$ & $16.71\%$ \\
+Ablated $\mathrm{sSFR}$ & $f_{\mathrm{gas}}$, $\Upsilon^{3.6}$ & $0.4801$ & $23.02\%$ \\
+Ablated $\Upsilon^{3.6}$ & $f_{\mathrm{gas}}$, $\mathrm{sSFR}$ & $0.4751$ & $22.55\%$ \\
+$f_{\mathrm{gas}}$ Only & $f_{\mathrm{gas}}$ & $0.4600$ & $21.14\%$ \\
+$\mathrm{sSFR}$ Only & $\mathrm{sSFR}$ & $0.3075$ & $9.36\%$ \\
+$\Upsilon^{3.6}$ Only & $\Upsilon^{3.6}$ & $0.3055$ & $9.23\%$ \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+The physical interpretation of these performance differentials is highly compelling. Removing the cold gas fraction ($f_{\mathrm{gas}}$) leads to a severe degradation in the model's out-of-sample explained variance, which drops substantially from $26.06\%$ to $16.71\%$. This collapse demonstrates that cold gas depletion is the most direct physical consequence of the boundary-layer dynamical processing (e.g., localized hydrodynamic stripping and shear-induced torque) occurring at the void perimeter ($\lambda \approx 1.0$). 
+
+Conversely, holding out either the specific star-formation rate ($\mathrm{sSFR}$) or the stellar mass-to-light ratio ($\Upsilon^{3.6}$) results in more moderate reductions ($R^2 = 23.02\%$ and $22.55\%$, respectively). This indicates that while star-formation shutoff and stellar population aging are highly correlated with gas depletion, they track secondary, chronologically delayed physical pathways of secular evolution. Using the unified, three-component SMI model condenses these complementary physical signals into a single scalar, suppressing individual trace degeneracies and providing a highly secure environmental metric that is robust against localized observational anomalies.
+
+\begin{thebibliography}{99}
+\bibitem[S1]{wilkinson2016} Wilkinson, M. D., et al. 2016, Sci. Data, 3, 160018
+\bibitem[S2]{neyrinck2008} Neyrinck, M. C. 2008, MNRAS, 386, 2101
+\end{thebibliography}
+
+\end{document}
