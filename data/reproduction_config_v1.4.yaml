@@ -1,0 +1,103 @@
+# ==============================================================================
+# PIPELINE REPRODUCTION CONFIGURATION (FAIR COMPLIANCE BLUEPRINT)
+# ==============================================================================
+# Target Manuscript: Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids
+# Version: v6.6 (Standard Submission Configuration)
+# Permanent DOI Archives:
+#   - Data Archive (OSF): https://doi.org/10.17605/OSF.IO/PXGTA
+#   - Code & Pipeline (Zenodo): https://doi.org/10.5281/zenodo.22215776
+#   - Development Code (GitHub): https://github.com/rj553483-sys/cosmic-void-phase-drift
+# ==============================================================================
+
+reproduction_metadata:
+  manuscript_version: "v6.6"
+  corresponding_author: "J. J. Rasmussen"
+  affiliation: "Independent Researcher, Spooner, WI, USA"
+  date: "2026-08-31"
+
+topological_void_reconstruction:
+  algorithm: "ZOBOV (Zones Bordering On Emptiness)"
+  pipeline: "REVOLVER"
+  density_field_estimator: "Voronoi Tessellation Field Estimator (VTFE)"
+  selection_criteria:
+    density_contrast_ratio: ">= 1.5"
+    catalog_boundary_cut: "d <= 150 h^-1 Mpc"
+    comoving_footprint_voids: 181
+
+observational_crossmatching:
+  parent_catalog: "Cosmicflows-4 (CF4)"
+  target_kinematics: "Spitzer Photometry and Accurate Rotation Curves (SPARC)"
+  crossmatch_parameters:
+    angular_radius_arcmin: 5.0
+    comoving_volume_limit_Mpc_h: 150.0
+    successful_galaxy_matches: 175
+    independent_void_clusters: 45
+    footprint_recovery_rate: "100%"
+
+galaxy_structural_maturation_index:
+  metric: "SMI (PCA-based composite scalar)"
+  principal_component_analysis:
+    input_alignment: "Empirical Cumulative Distribution Function (ECDF) quantile transformation"
+    pairwise_tracer_correlation: "r > 0.6"
+    explained_variance_PC1: "71.41% (SPARC Baseline), ~70% (TNG-PC1)"
+    component_loadings_pc1:
+      gas_fraction_quantile_q_gas: 0.5875
+      star_formation_rate_quantile_q_sSFR: 0.5725
+      mass_to_light_ratio_quantile_q_Upsilon: 0.5719
+    missing_tracer_exclusion: "Complete case analysis (N_PCA = 175)"
+
+statistical_validation:
+  leave_one_covariate_out:
+    stability_metric: "Structural Delta Stability (Delta < 0.001)"
+  clustering_design_effect:
+    bootstrap_realizations: 10000
+    intraclass_correlation_coefficient_rho: 0.150
+    icc_std_dev: 0.045
+    icc_95_percent_ci: [0.062, 0.238]
+    mean_cluster_size_M_star: 4.12
+    design_effect_D_eff: 1.468
+    effective_independent_sample_size_N_eff: 119.2
+  cross_validation:
+    protocol: "Cluster-Aware Leave-One-Cluster-Out Cross-Validation (LOCO-CV)"
+    out_of_sample_correlation_r: 0.51
+    out_of_sample_explained_variance_R2: "26.06% +/- 1.25%"
+    r2_95_percent_ci: [18.0%, 34.0%]
+
+kinematic_systematic_error_budget:
+  primary_baseline_noise_floor_km_s: 550.0 # Median estimator
+  conservative_upper_bound_noise_floor_km_s: 742.0 # 90th percentile check
+  hubble_constant_sensitivity_analysis:
+    baseline_h0: 70.0
+    h0_67_4: { noise_floor: 530.0, splitting_significance_z_joint: "4.0 sigma" }
+    h0_70_0: { noise_floor: 550.0, splitting_significance_z_joint: "3.84 sigma" }
+    h0_73_0: { noise_floor: 570.0, splitting_significance_z_joint: "3.7 sigma" }
+  bulk_flow_subtraction:
+    observed_gradient_g: "0.098 +/- 0.024 (km/s)/(Mpc/h)"
+    gradient_slope_stability_threshold: "g < 0.5 (km/s)/(Mpc/h)"
+    signal_collapse_regime: "g >= 0.5"
+    triaxial_gradient_leakage_amplification: "2.31x along major axis (abc = 1.35 : 1.0 : 0.74)"
+
+simulation_hypothesis_testing:
+  hydrodynamic_volume: "IllustrisTNG flagship run TNG100-1"
+  snapshot: 99
+  redshift_z: 0.0
+  dark_matter_only_benchmark: "TNG100-1-Dark"
+  galaxy_resolution_threshold: "M_star > 10^9 M_sun"
+  resolved_comoving_boundaries: 280
+  hypothesis_outcomes:
+    assembly_bias_baseline_gradient_DMO: "Delta SMI_DMO = 0.07 +/- 0.03"
+    full_physics_boundary_surge_TNG: "Delta SMI_TNG = 0.35 +/- 0.06"
+    kolmogorov_smirnov_test: "p < 10^-4 (DMO vs TNG distributions)"
+    assembly_bias_contribution_percentage: "~20%"
+    active_environmental_processing_percentage: "~80% (Scenario B confirmed: tidal shear + hydrodynamic stripping)"
+
+software_citations_and_environment:
+  python_version: "3.12"
+  core_packages:
+    astropy: "v5.3"
+    h5py: "v3.8"
+    matplotlib: "v3.7"
+    numpy: "v1.24"
+    pandas: "v2.0"
+    scikit-learn: "v1.2"
+    statsmodels: "v0.14"
