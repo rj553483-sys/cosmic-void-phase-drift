@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to **Cosmic Void Phase-Drift** are documented in this file.
+
+## [v1.6.0-peer-review-fixes] - 2026-12-23
+
+### Peer-Reviewed Manuscript, Data & Code Fixes
+- **Tully et al. (2023) Citation (`paper/manuscript_v1.5.tex`, `paper/references.bib`, `data/raw/README.md`):** Corrected Cosmicflows-4 citation from *ApJ* 944, **99** to *ApJ* 944, **94** (`doi:10.3847/1538-4357/ac94d8`).
+- **SPARC `sSFR` Provenance (`paper/manuscript_v1.5.tex`, `data/raw/README.md`, `README.md`):** Explicitly documented that the official SPARC catalog (Lelli, McGaugh & Schombert 2016, *AJ* 152, 157, `doi:10.3847/0004-6256/152/6/157`; 175 galaxies) provides $3.6\,\mu\text{m}$ photometry and H\,\textsc{i} cold-gas masses but does **not** include an `sSFR` column, documenting the external UV+IR star-formation catalog cross-matching requirement.
+- **Observational `phi_d` Reconciliation (`data/processed/void_kinematics_summary.csv`, `src/plot_multivoid.py`, `tests/test_phase_drift.py`):** Marked `phi_d` and `phi_d_err` as `N/A` with explicit `phi_d_scope = TNG-only (3D simulation metric; CF4 is LOS-only)` for all 10 observational CF4 voids so the summary table matches the manuscript text. Updated `src/plot_multivoid.py` to handle `N/A` cleanly and added a unit test verifying the schema.

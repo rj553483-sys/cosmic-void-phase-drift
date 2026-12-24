@@ -92,3 +92,17 @@ def test_non_negative_for_random_inputs(seed):
     phi = compute_phase_drift(v_r, v_t)
     assert np.isfinite(phi)
     assert phi >= 0.0
+
+
+def test_void_kinematics_summary_marks_observational_phi_d_as_na():
+    import csv
+    csv_path = os.path.join(
+        os.path.dirname(__file__), "..", "data", "processed", "void_kinematics_summary.csv"
+    )
+    with open(csv_path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 10
+    for row in rows:
+        assert row["phi_d"] == "N/A"
+        assert row["phi_d_err"] == "N/A"
+        assert "TNG-only" in row["phi_d_scope"]

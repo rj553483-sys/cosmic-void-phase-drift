@@ -71,3 +71,7 @@ retained for provenance; **nothing has been deleted**.
 Note: `paper/compile_manuscript_.sh` still references `manuscript-v7.1.tex` /
 `supp-v7.1.tex`, which are not present in this repository; compile the canonical
 v1.5 files directly instead.
+- **v1.6.0-peer-review-fixes (2026-12-23):**
+  - Fixed Tully et al. (2023) Cosmicflows-4 citation in `paper/manuscript_v1.5.tex` and `paper/references.bib` from *ApJ* 944, 99 to *ApJ* 944, **94** (`doi:10.3847/1538-4357/ac94d8`).
+  - Documented explicitly in `paper/manuscript_v1.5.tex` and `data/raw/README.md` that the official SPARC catalog (Lelli et al. 2016, *AJ* 152, 157; 175 galaxies) does not include an `sSFR` column and requires external UV+IR cross-matching.
+  - Reconciled `data/processed/void_kinematics_summary.csv` and `src/plot_multivoid.py` so observational CF4 voids mark `phi_d` and `phi_d_err` as `N/A` (TNG-only), matching the manuscript text.

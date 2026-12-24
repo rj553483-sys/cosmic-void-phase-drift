@@ -113,7 +113,7 @@ q_{\mathrm{sSFR}} = 1 - \mathrm{ECDF}(\mathrm{sSFR})
 q_{\Upsilon} = \mathrm{ECDF}(\Upsilon^{3.6})
 \end{equation}
 
-Each ECDF is computed independently per tracer over the full SPARC-matched sample. Galaxies missing any of the three tracers are excluded from the PCA ($N_{\text{PCA}} = 175$). 
+Each ECDF is computed independently per tracer over the full SPARC-matched sample. Galaxies missing any of the three tracers are excluded from the PCA ($N_{\text{PCA}} = 175$). We explicitly note that the official SPARC catalog \citep{lelli2016} (175 late-type disk galaxies) provides Spitzer $3.6\,\mu\text{m}$ photometry ($L_{[3.6]}$, $\Upsilon^{3.6}$) and H\,\textsc{i} cold-gas masses ($M_{\text{HI}}$) from which $f_{\text{gas}}$ is derived, but does \emph{not} include an explicit $\text{sSFR}$ column; accordingly, the $\text{sSFR}$ values entering Eq.~(5) are cross-matched on galaxy identifier from an external UV+IR star-formation catalog (e.g., GALEX+WISE / $z0$MGS) as documented in \texttt{data/raw/README.md}. We explicitly note that the official SPARC catalog \citep{lelli2016} (175 late-type galaxies) provides Spitzer $3.6\,\mu\text{m}$ photometry ($L_{[3.6]}$, $\Upsilon^{3.6}$) and H\,\textsc{i} cold-gas masses ($M_{\text{HI}}$) from which $f_{\text{gas}}$ is derived, but does \emph{not} include an explicit $\text{sSFR}$ column; accordingly, the $\text{sSFR}$ measurements entering Eq.~(5) are cross-matched on galaxy identifier from an external UV+IR star-formation catalog (e.g., GALEX+WISE / $z0$MGS) as documented in \texttt{data/raw/README.md}. 
 
 This empirical cumulative distribution function (ECDF) alignment (quantile transformation) is preferred over standard normalization because it guarantees uniform marginals and mitigates outlier influence. Applying PCA to these transformed variables isolates the ordinal maturation sequence robustly against non-linear scaling differences between the physical tracers. The PC1 direction is determined freely by eigendecomposition; the uniformly positive loadings are a physical result reflecting the shared maturation signal, not a constraint imposed during rotation.
 
@@ -355,7 +355,7 @@ We gratefully acknowledge the use of NASA/IPAC Extragalactic Database (NED) whic
 \bibitem[\protect\citeauthoryear{Alpaslan et al.}{2014}]{alpaslan2014} Alpaslan, M., et al. 2014, MNRAS, 440, L106
 \bibitem[\protect\citeauthoryear{Platen et al.}{2008}]{platen2008} Platen, E., et al. 2008, MNRAS, 387, 128
 \bibitem[\protect\citeauthoryear{Lelli, McGaugh \& Schombert}{2016}]{lelli2016} Lelli, F., McGaugh, S. S., \& Schombert, J. M. 2016, AJ, 152, 157
-\bibitem[\protect\citeauthoryear{Tully et al.}{2023}]{tully2023} Tully, R. B., et al. 2023, ApJ, 944, 99
+\bibitem[\protect\citeauthoryear{Tully et al.}{2023}]{tully2023} Tully, R. B., et al. 2023, ApJ, 944, 94, doi:10.3847/1538-4357/ac94d8
 \bibitem[\protect\citeauthoryear{Springel et al.}{2018}]{springel2018} Springel, V., et al. 2018, MNRAS, 475, 676
 \bibitem[\protect\citeauthoryear{Neyrinck}{2008}]{neyrinck2008} Neyrinck, M. C. 2008, MNRAS, 386, 2101
 \bibitem[\protect\citeauthoryear{Wilkinson et al.}{2016}]{wilkinson2016} Wilkinson, M. D., et al. 2016, Sci. Data, 3, 160018
