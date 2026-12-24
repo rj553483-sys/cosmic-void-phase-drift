@@ -49,24 +49,24 @@
     },
     {
       "path": "data/reproduction_config_v1.5.yaml",
-      "sha256": "991a275f187093247382d3dfd6a4e25293e3de51e1a9e193cf2f1603c8a3e5ae",
-      "bytes": 4405,
+      "sha256": "b379db933d3981e241dc4c575a25457ac5f2380fac092d5d89ce0cb18210bcbb",
+      "bytes": 4403,
       "dataset_version": "manuscript v7.2 config",
       "data_tier": "config",
       "description": "Reproduction configuration (current)."
     },
     {
       "path": "data/reproduction_config_v1.4.yaml",
-      "sha256": "f74977349b9b188c9345bc5abfb850c14604550e014e7205141bac93667e10f2",
-      "bytes": 4405,
+      "sha256": "d46e7a49dbe40597c4ba7aee1fbb11726941651869bb2887dd219e6eea46425d",
+      "bytes": 4403,
       "dataset_version": "manuscript v7.2 config (older filename)",
       "data_tier": "legacy_config",
       "description": "Older-named reproduction configuration retained; differs from v1.5 only in header comments / archive DOIs."
     },
     {
       "path": "data/reproduction_config_.yaml",
-      "sha256": "47d567b3e14db4febf8e7eaa9ad85f0ef9c31a9e91b80e152f57e348dbef7222",
-      "bytes": 4316,
+      "sha256": "b15722975d9bb1dcfa66dc00f00649f669c57a38217e2092633f7b5d4621a324",
+      "bytes": 4314,
       "dataset_version": "manuscript v6.6 config (legacy)",
       "data_tier": "legacy_config",
       "description": "Legacy v6.6 reproduction configuration retained for provenance."
@@ -97,8 +97,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "51ec893359def29d74442de803b06a37efbb1d7033f801d012ec1e998c6bff89",
-      "bytes": 890,
+      "sha256": "f6c64b3c0958cdaf7f45f4d6fbdc049c173cb9ffbafbd433405f55d31aedfccf",
+      "bytes": 834,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Citation metadata (license Apache-2.0)."
@@ -113,8 +113,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "1a287d5c76472be4afccb0105b6ef2f2b49410afdabc1aaff540e13df55cf280",
-      "bytes": 7486,
+      "sha256": "aba576d4362eef92cbd0c20007b66a6beabfbe2718ebc12d3630cc9a954cb0ea",
+      "bytes": 7430,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository README."
@@ -153,32 +153,32 @@
     },
     {
       "path": "paper/main.tex",
-      "sha256": "a243436ddbac430fb5ef80d13c6c337a9076088120af16d23805a11bb166994a",
-      "bytes": 37635,
+      "sha256": "b660e3121e176081f11335f6b7ff6db4da05f55694ebf4ecfd01d8b079ec85b1",
+      "bytes": 37632,
       "dataset_version": "2026-08-19 draft",
       "data_tier": "archival_draft",
       "description": "Earlier AASTeX draft retained for provenance (title: Evidence for Empirical Kinematic Signatures of Cosmic Void Boundaries)."
     },
     {
       "path": "paper/manuscript.tex",
-      "sha256": "9a8545eac75ac90618e98acea6cde6a8e1394a0d2e32c69b91ea550606ffb651",
-      "bytes": 55110,
+      "sha256": "99e073549812c259ee00bc5ff4449d1cd7ee98512be3e12b608f27b132283058",
+      "bytes": 55102,
       "dataset_version": "2026-08-31 draft",
       "data_tier": "archival_draft",
       "description": "Earlier manuscript draft retained for provenance; differs from manuscript_v1.4.tex only in the FAIR/archive DOI paragraph (OSF K3B8W / Zenodo concept DOI 10.5281/zenodo.22011409 vs OSF PXGTA / GitHub / Zenodo 22215776; the unrelated foreign DOI previously cited in this draft was replaced by the concept DOI on 2026-12-24)."
     },
     {
       "path": "paper/manuscript_v1.4.tex",
-      "sha256": "6025cb6caa425e502b4aae94fd9b0c56eb1150b046e30efe7c85e6da6005f71f",
-      "bytes": 55247,
+      "sha256": "ebf9186b30e35b856ba520be4ad2c65b08ede1dd5af35fefff2600aa706fc658",
+      "bytes": 55239,
       "dataset_version": "v1.4 draft (2026-08-31)",
       "data_tier": "archival_draft",
       "description": "Earlier manuscript draft retained for provenance."
     },
     {
       "path": "paper/manuscript_v1.6.tex",
-      "sha256": "8a8ffda805912bd55201e768578e91078fd38300e0ea815a050a75578d9db5ce",
-      "bytes": 58066,
+      "sha256": "20098fe16f4b00fc95ef46aa2059bf409e1ca976f0dc34fac8d8d5dd2b9829f4",
+      "bytes": 58010,
       "dataset_version": "v1.6 (added 2026-12-24)",
       "data_tier": "metadata",
       "description": "Current manuscript LaTeX source (README: Version 1.6.0)."
@@ -193,16 +193,16 @@
     },
     {
       "path": "paper/supp.tex",
-      "sha256": "5407020f934325c9ab933dd7566ee7f83fe90795aeeb3c0d769cda7ba8c6d9cb",
-      "bytes": 23590,
+      "sha256": "f65c89599618c278a573d0fb3da49c4c7268ee59f119b2889a1e8e9b58b32b06",
+      "bytes": 23582,
       "dataset_version": "2026-08-31 supplement draft",
       "data_tier": "archival_draft",
       "description": "Earlier supplementary-material draft retained for provenance; differs from supp_v1.5.tex only in the FAIR/archive DOI paragraph."
     },
     {
       "path": "paper/supp_v1.5.tex",
-      "sha256": "75b81c42edb3af8a3d5907b2983dc2871351f73d92a8c733438a6730a6a8742d",
-      "bytes": 23729,
+      "sha256": "f84b0bee47bbe68959eb095fc28602c39bda5e5f2b9febfe1b3083954a52a688",
+      "bytes": 23721,
       "dataset_version": "v1.5 supplement draft (2026-08-31)",
       "data_tier": "archival_draft",
       "description": "Earlier supplementary-material draft retained for provenance."
@@ -385,8 +385,8 @@
     },
     {
       "path": ".zenodo.json",
-      "sha256": "4b453c27c89e4d8fc3dec8e8e01916e9a024692e91ac87333bddb7869956119e",
-      "bytes": 967,
+      "sha256": "df0cea59081c357c21d64db76c13893a72ea50360a42a18dac1bd40a6b604ae3",
+      "bytes": 956,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Zenodo deposition metadata (.zenodo.json)."
@@ -465,8 +465,8 @@
     },
     {
       "path": "docs/manuscript_v1.6.pdf",
-      "sha256": "9efada5870abef8e66f4b8bd29a022242b814abca9ce53265ea75d6900713223",
-      "bytes": 1376779,
+      "sha256": "3f0f9d728ca105a750bf2937d49f643939f5932e8bf6a54df6eb19d8844fdbbe",
+      "bytes": 1376901,
       "dataset_version": "1.6.0",
       "data_tier": "documentation",
       "description": "Compiled publication manuscript PDF (v1.6.0) with 4 embedded vector figures"
