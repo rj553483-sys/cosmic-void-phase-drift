@@ -451,7 +451,7 @@ def write_void_catalog_csv(voids: list[dict[str, Any]], out_path: Path) -> None:
     ]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for v in voids:
             writer.writerow({k: v[k] for k in fieldnames})

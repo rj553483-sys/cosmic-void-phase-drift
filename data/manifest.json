@@ -436,16 +436,16 @@
       "dataset_version": "v1.7.0",
       "data_tier": "code",
       "description": "Deterministic selection-weighted 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline on 13,844 real CF4 groups.",
-      "sha256": "706cc061538aae9080fb3b83e46d87ddda2b9b488d0b42f1997485123f044333",
-      "bytes": 25623
+      "sha256": "00b0b28a8ddc6341c87cfd9db04a38cd23de78c40251cd3d65fdb266099f2f1f",
+      "bytes": 25644
     },
     {
       "path": "data/processed/cf4_real_spherical_voids_zspace.csv",
       "dataset_version": "v1.7.0",
       "data_tier": "summary",
       "description": "77 real redshift-space spherical voids (delta <= -0.50, |GLAT| >= 15 deg, N_exp >= 15) derived deterministically from data/external/cf4_groups_dist_le_150mpc.csv.",
-      "sha256": "dbc643bac28f71de3c9d8a2b539937b51063626ce7c3fc6aa07a1ede5885aa65",
-      "bytes": 5705
+      "sha256": "a587d0208fee5bbda31d689626ce1fc99b8427a8a2fb9075780939163190008f",
+      "bytes": 5627
     },
     {
       "path": "data/processed/cf4_real_void_kinematics_results.json",
