@@ -462,6 +462,14 @@
       "description": "Unit and reproducibility tests for src/cf4_real_void_analysis.py, synthetic-script quarantine guards, and manuscript ORCID/citation hygiene.",
       "sha256": "befc0001535118a3b72ec32d23c22a3b9efb9858df5ad49658b40a30f43934f6",
       "bytes": 4130
+    },
+    {
+      "path": "docs/manuscript_v1.6.pdf",
+      "sha256": "b6c9c4e8f1d7afe58cf87d84437e5de46e4d2a26153fb7964b5ce72f0b8d26b5",
+      "bytes": 393579,
+      "dataset_version": "1.6.0",
+      "data_tier": "documentation",
+      "description": "Compiled publication manuscript PDF (v1.6.0) with 4 embedded vector figures"
     }
   ]
 }
