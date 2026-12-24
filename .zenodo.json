@@ -1,0 +1,22 @@
+{
+  "title": "cosmic-void-phase-drift: Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids",
+  "description": "<p>Analysis pipeline and manuscript sources for kinematic phase-drift and galaxy structural maturation in cosmic voids, using processed Cosmicflows-4 void kinematics and IllustrisTNG-derived profiles with Monte Carlo checks. Raw Cosmicflows-4 and IllustrisTNG300 catalogs are not included.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "cosmology",
+    "cosmic voids",
+    "galaxy kinematics",
+    "Cosmicflows-4",
+    "IllustrisTNG",
+    "large-scale structure"
+  ],
+  "access_right": "open"
+}

@@ -87,16 +87,16 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d70a347c4fc23cf3e0ae4e85a737fd82fdcecde0930ea33e3d6a401b6e49e7dd",
-      "bytes": 2880,
+      "sha256": "c6073a88cff1ae9d0f7c15ba45eab3e10a1f66cd311c1d64a7f0573d10c31be6",
+      "bytes": 3183,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository changelog."
     },
     {
       "path": "CITATION.cff",
-      "sha256": "0dc1ad920eadd9a30767c78d21354db671b63316c0be64f0e45614db00c08696",
-      "bytes": 385,
+      "sha256": "3b022c2dc09f55a15d54858be08562ddc0cc5e03e6750c95777d0b5e16087a67",
+      "bytes": 786,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Citation metadata (license Apache-2.0)."
@@ -111,8 +111,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "a07e53981a3b922f25b98977cb1f7c0b737a4ed7d387837feaa8fad85715cf44",
-      "bytes": 6722,
+      "sha256": "66c71bda6e14a0d5d090fa9f3db8b6b73f21259241c3481308739e0e26882c12",
+      "bytes": 7012,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository README."
@@ -380,6 +380,14 @@
       "dataset_version": "pytest suite",
       "data_tier": "code",
       "description": "Phase-drift unit tests run by CI."
+    },
+    {
+      "path": ".zenodo.json",
+      "sha256": "724b7d97710c671b8dc0b39f93390cad448f1d6af7bd1325a2978f7dd2ef3679",
+      "bytes": 845,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Zenodo deposition metadata (.zenodo.json)."
     }
   ]
 }

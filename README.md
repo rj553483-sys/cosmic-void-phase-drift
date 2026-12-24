@@ -4,6 +4,8 @@
 [![Tests](https://img.shields.io/badge/pytest-16%2F16%20passing-009E73.svg)](tests/test_phase_drift.py)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-4A5568.svg)](LICENSE)
+[![CI](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22236603.svg)](https://doi.org/10.5281/zenodo.22236603)
 
 > **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0)  
 > **Author:** Jacob J. Rasmussen (Independent Researcher, Spooner, WI 54801, USA)
