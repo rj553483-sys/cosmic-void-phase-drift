@@ -4,6 +4,7 @@ authors:
   - family-names: "Rasmussen"
     given-names: "Jacob James"
     orcid: "https://orcid.org/0009-0009-7084-6523"
+    affiliation: "Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA"
 title: "Cosmic Void Phase Drift"
 version: "1.7.0"
 date-released: "2026-12-24"

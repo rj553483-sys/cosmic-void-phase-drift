@@ -5,10 +5,10 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610721.svg)](https://doi.org/10.5281/zenodo.25610721)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610721.svg)](https://doi.org/10.5281/zenodo.25610721) | Concept DOI: [10.5281/zenodo.22011409](https://doi.org/10.5281/zenodo.22011409) | OSF: [10.17605/OSF.IO/PXGTA](https://doi.org/10.17605/OSF.IO/PXGTA)
 
 > **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0 manuscript + v1.7.0 Real CF4 Observational Remediation)  
-> **Author:** Jacob James Rasmussen (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523), Independent Researcher, Spooner, WI 54801, USA)
+> **Author:** Jacob James Rasmussen (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523), Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA)
 
 ---
 

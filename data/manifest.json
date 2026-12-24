@@ -97,8 +97,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "ac99da59d471382ecdd7156acb16f29ad8b12f430a7db96dee066e78df82fdde",
-      "bytes": 776,
+      "sha256": "51ec893359def29d74442de803b06a37efbb1d7033f801d012ec1e998c6bff89",
+      "bytes": 890,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Citation metadata (license Apache-2.0)."
@@ -113,8 +113,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "7c06bc7b1d96c1e835fcfd33527184ece0a86acd6aa1e8a1961e788182272c78",
-      "bytes": 7286,
+      "sha256": "1a287d5c76472be4afccb0105b6ef2f2b49410afdabc1aaff540e13df55cf280",
+      "bytes": 7486,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository README."
@@ -177,8 +177,8 @@
     },
     {
       "path": "paper/manuscript_v1.6.tex",
-      "sha256": "9a6912ab195e2279371030ab700c8dc543528bae9050522516398a11474a8f1c",
-      "bytes": 58004,
+      "sha256": "8a8ffda805912bd55201e768578e91078fd38300e0ea815a050a75578d9db5ce",
+      "bytes": 58066,
       "dataset_version": "v1.6 (added 2026-12-24)",
       "data_tier": "metadata",
       "description": "Current manuscript LaTeX source (README: Version 1.6.0)."
@@ -465,8 +465,8 @@
     },
     {
       "path": "docs/manuscript_v1.6.pdf",
-      "sha256": "b6c9c4e8f1d7afe58cf87d84437e5de46e4d2a26153fb7964b5ce72f0b8d26b5",
-      "bytes": 393579,
+      "sha256": "9efada5870abef8e66f4b8bd29a022242b814abca9ce53265ea75d6900713223",
+      "bytes": 1376779,
       "dataset_version": "1.6.0",
       "data_tier": "documentation",
       "description": "Compiled publication manuscript PDF (v1.6.0) with 4 embedded vector figures"
