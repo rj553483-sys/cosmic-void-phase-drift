@@ -1,5 +1,13 @@
 # Changelog
 
+## Complete Manifest Cataloging — 2026-12-24 (Final Compliance Cleanup)
+
+- `data/manifest.json` now lists **every tracked file** in the repository (45 entries; `data/manifest.json` itself excluded) with SHA-256 and byte size. No historical draft was deleted.
+- Older manuscript and supplement drafts (`paper/main.tex`, `paper/manuscript.tex`, `paper/manuscript_v1.4.tex`, `paper/supp.tex`, `paper/supp_v1.5.tex`) are catalogued with `data_tier: archival_draft`; `paper/manuscript_v1.6.tex` is catalogued as the current manuscript (`metadata`).
+- Legacy reproduction configs `data/reproduction_config_.yaml` and `data/reproduction_config_v1.4.yaml` relabelled `legacy_config`; `data/reproduction_config_v1.5.yaml` remains `config`.
+- Pipeline sources, tests, figures, bibliography, and repository documentation are catalogued as `code`, `figure`, `metadata`, or the new `documentation` tier.
+- `scripts/validate_manifest.py` accepts the new tiers and now fails if any tracked file is missing from the manifest.
+
 ## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
 
 - Added Tier 1 Scope & Status banner with validity boundary (raw CF4 + TNG300 ingestion required before MNRAS/ApJ) and code vs. prose/figures licensing note.

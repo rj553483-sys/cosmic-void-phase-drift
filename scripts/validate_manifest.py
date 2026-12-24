@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_TIERS = {"raw", "summary", "config", "metadata", "code", "figure"}
+ALLOWED_TIERS = {"raw", "summary", "config", "metadata", "code", "figure", "archival_draft", "legacy_config", "documentation"}
 REQUIRED_TOP = ("manifest_schema_version", "repository", "generated", "files")
 REQUIRED_ENTRY = ("path", "sha256", "bytes", "dataset_version", "data_tier", "description")
 
@@ -93,6 +93,19 @@ def main() -> int:
                 rel = p.relative_to(ROOT).as_posix()
                 if rel != "data/manifest.json" and rel not in seen and not rel.endswith(".gitkeep"):
                     errors.append(f"{rel}: present under data/ but not listed in manifest")
+
+    # Every tracked repository file must be listed (data/manifest.json itself excluded).
+    import subprocess
+    try:
+        tracked = subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.split("\n")
+    except Exception:  # noqa: BLE001  (git unavailable, e.g. source archive)
+        tracked = []
+    for rel in tracked:
+        rel = rel.strip()
+        if rel and rel != "data/manifest.json" and rel not in seen:
+            errors.append(f"{rel}: tracked file not listed in manifest")
 
     if errors:
         print("MANIFEST VALIDATION FAILED:")

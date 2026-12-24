@@ -10,11 +10,15 @@
     "config": "Reproduction / configuration inputs.",
     "metadata": "Descriptive documentation about data access.",
     "code": "Solver or verification source whose embedded constants are provenance inputs.",
-    "figure": "Committed vector figure generated from the solvers."
+    "figure": "Committed vector figure generated from the solvers.",
+    "archival_draft": "Historical manuscript / supplement draft retained for provenance; not the current version.",
+    "legacy_config": "Superseded reproduction configuration retained for provenance.",
+    "documentation": "Repository documentation, licensing, citation, or dependency/build metadata."
   },
   "notes": [
     "data_tier: no file in this repository is raw CF4 or IllustrisTNG300 data. All processed tables are summary-tier.",
-    "Raw Cosmicflows-4 + IllustrisTNG300 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status)."
+    "Raw Cosmicflows-4 + IllustrisTNG300 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status).",
+    "Coverage: every tracked file in this repository is listed except data/manifest.json itself (a manifest cannot checksum itself). Historical drafts are retained, not deleted, and labelled archival_draft / legacy_config."
   ],
   "files": [
     {
@@ -54,7 +58,7 @@
       "sha256": "f74977349b9b188c9345bc5abfb850c14604550e014e7205141bac93667e10f2",
       "bytes": 4405,
       "dataset_version": "manuscript v7.2 config (older filename)",
-      "data_tier": "config",
+      "data_tier": "legacy_config",
       "description": "Older-named reproduction configuration retained; differs from v1.5 only in header comments / archive DOIs."
     },
     {
@@ -62,8 +66,320 @@
       "sha256": "11821a88cc6682e952f2bad4ce64ecdcb3589e43343b51c9111065b9852db0e1",
       "bytes": 4315,
       "dataset_version": "manuscript v6.6 config (legacy)",
-      "data_tier": "config",
+      "data_tier": "legacy_config",
       "description": "Legacy v6.6 reproduction configuration retained for provenance."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "aa1242464b7a018f9fabda1029582b31071f9d3e9ee57aba98ff488a64a32afb",
+      "bytes": 665,
+      "dataset_version": "CI workflow",
+      "data_tier": "documentation",
+      "description": "GitHub Actions CI workflow (pytest + manifest validation)."
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e4b4a492c6c92f2b3343688ad03e65de2ded2d853468af7d06be69c1c9b87c26",
+      "bytes": 4943,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Git ignore rules."
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "d70a347c4fc23cf3e0ae4e85a737fd82fdcecde0930ea33e3d6a401b6e49e7dd",
+      "bytes": 2880,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Repository changelog."
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "0dc1ad920eadd9a30767c78d21354db671b63316c0be64f0e45614db00c08696",
+      "bytes": 385,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Citation metadata (license Apache-2.0)."
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "dataset_version": "Apache-2.0",
+      "data_tier": "documentation",
+      "description": "Apache License 2.0."
+    },
+    {
+      "path": "README.md",
+      "sha256": "a07e53981a3b922f25b98977cb1f7c0b737a4ed7d387837feaa8fad85715cf44",
+      "bytes": 6722,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Repository README."
+    },
+    {
+      "path": "figures/fig1_cf4_multivoid_kinematics.svg",
+      "sha256": "7beea82641979c5f32138ef2e380820850edabb19cda54d32ae2cbfcea9a636f",
+      "bytes": 146767,
+      "dataset_version": "v1.6.x",
+      "data_tier": "figure",
+      "description": "Committed vector figure."
+    },
+    {
+      "path": "figures/fig2_phase_drift_profiles_tng.svg",
+      "sha256": "23e78cc2d3bda4be1c928b23f9b77f5be8585587831491e353097dd8341ce307",
+      "bytes": 164187,
+      "dataset_version": "v1.6.x",
+      "data_tier": "figure",
+      "description": "Committed vector figure."
+    },
+    {
+      "path": "figures/fig3_monte_carlo_power_curves.svg",
+      "sha256": "ad28d40999728018206dedf174aa0e302119d32f80218730b609fe5135cfdb80",
+      "bytes": 152914,
+      "dataset_version": "v1.6.x",
+      "data_tier": "figure",
+      "description": "Committed vector figure."
+    },
+    {
+      "path": "figures/fig4_triaxiality_mixture_bias.svg",
+      "sha256": "d2bd747d9ad36cd53f08ca321e709f44cbff12537f8abd275d994959a32c7d52",
+      "bytes": 162206,
+      "dataset_version": "v1.6.x",
+      "data_tier": "figure",
+      "description": "Committed vector figure."
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "ca2ee5964781b36db206bf4472150910404910d8877800e51cb5e3af1d59d48b",
+      "bytes": 37635,
+      "dataset_version": "2026-08-19 draft",
+      "data_tier": "archival_draft",
+      "description": "Earlier AASTeX draft retained for provenance (title: Evidence for Empirical Kinematic Signatures of Cosmic Void Boundaries)."
+    },
+    {
+      "path": "paper/manuscript.tex",
+      "sha256": "3e1e8b9c17484f0569e6ea0f2779d5868bd37155dd54dcf92adcaa573f5dae2d",
+      "bytes": 55020,
+      "dataset_version": "2026-08-31 draft",
+      "data_tier": "archival_draft",
+      "description": "Earlier manuscript draft retained for provenance; differs from manuscript_v1.4.tex only in the FAIR/archive DOI paragraph (OSF K3B8W / Zenodo 1084203 vs OSF PXGTA / GitHub / Zenodo 22215776)."
+    },
+    {
+      "path": "paper/manuscript_v1.4.tex",
+      "sha256": "d66b14ccc3fbc97d78c9cffa33ee7cd552bcb6f6bab00f2b855ec832b4ab14fc",
+      "bytes": 55159,
+      "dataset_version": "v1.4 draft (2026-08-31)",
+      "data_tier": "archival_draft",
+      "description": "Earlier manuscript draft retained for provenance."
+    },
+    {
+      "path": "paper/manuscript_v1.6.tex",
+      "sha256": "c6ddacf01d4c1fd7aae1c43b99824ad1ce9fbac00d2d69422064e19b0734beae",
+      "bytes": 56639,
+      "dataset_version": "v1.6 (added 2026-12-24)",
+      "data_tier": "metadata",
+      "description": "Current manuscript LaTeX source (README: Version 1.6.0)."
+    },
+    {
+      "path": "paper/references.bib",
+      "sha256": "c1a8af7b9642045aa62a3548dfa133cba07ddcfc1c9b810a1c0170469681a419",
+      "bytes": 1742,
+      "dataset_version": "repository bibliography",
+      "data_tier": "metadata",
+      "description": "BibTeX bibliography used by the manuscript sources."
+    },
+    {
+      "path": "paper/supp.tex",
+      "sha256": "d592feb88477c7bf8ec2a6403f2006f9271eb47c16f0130e9cb932feb564bba0",
+      "bytes": 23588,
+      "dataset_version": "2026-08-31 supplement draft",
+      "data_tier": "archival_draft",
+      "description": "Earlier supplementary-material draft retained for provenance; differs from supp_v1.5.tex only in the FAIR/archive DOI paragraph."
+    },
+    {
+      "path": "paper/supp_v1.5.tex",
+      "sha256": "75b81c42edb3af8a3d5907b2983dc2871351f73d92a8c733438a6730a6a8742d",
+      "bytes": 23729,
+      "dataset_version": "v1.5 supplement draft (2026-08-31)",
+      "data_tier": "archival_draft",
+      "description": "Earlier supplementary-material draft retained for provenance."
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "995ea60d9aaba9d011ace3f82711ba5296942bcbeb858009892159fc61b06c9f",
+      "bytes": 141,
+      "dataset_version": "repository metadata",
+      "data_tier": "documentation",
+      "description": "Python dependency list."
+    },
+    {
+      "path": "scripts/validate_manifest.py",
+      "sha256": "40d066411c92c59c3fed7e8f2ec70c613494abee4d47b83d43b01b3b037b7917",
+      "bytes": 4826,
+      "dataset_version": "manifest schema 1.0.0",
+      "data_tier": "code",
+      "description": "SHA-256 manifest validator (also run in CI)."
+    },
+    {
+      "path": "src/__init__.py",
+      "sha256": "b9ef387b4868495c9bd19f2c3ed792accb463237eb4e7f4399a8088c2d134685",
+      "bytes": 23,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Core analysis package marker."
+    },
+    {
+      "path": "src/compute_mixture_bias.py",
+      "sha256": "a88c2ce36aa9b9b3093be4c86c92b501b6b3a0df247adaccf8b0fe678318d1f8",
+      "bytes": 3610,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Mixture-bias computation script."
+    },
+    {
+      "path": "src/download_tng_data_.py",
+      "sha256": "1d4c4d2972b20e7fb66bcc771966a528d5874298e20dfb0ba4c7fb99920fa4ef",
+      "bytes": 5398,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "IllustrisTNG data download helper (a.k.a. download_tng_data_v2)."
+    },
+    {
+      "path": "src/generate_publication_figures.py",
+      "sha256": "ddcffa6a0c1452f5cfb9fdfcb4f95f40a0b86c72671159ed6e42f9700c89dbba",
+      "bytes": 15556,
+      "dataset_version": "v1.6.0",
+      "data_tier": "code",
+      "description": "Publication figure generator."
+    },
+    {
+      "path": "src/monte_carlo.py",
+      "sha256": "8a379db50d573a8e71742bd96059d2c5d3ed2c8d5da7314bb97ba9491090695f",
+      "bytes": 2035,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Monte Carlo noise-injection simulation."
+    },
+    {
+      "path": "src/phase_drift.py",
+      "sha256": "41aecf6289fc86f2c0737e6d16ec23ff5a0655acffa226640ba8c926a2f554eb",
+      "bytes": 1640,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Core phase-drift (Phi_D) kinematic estimator."
+    },
+    {
+      "path": "src/plot_cf4_overview.py",
+      "sha256": "20a054ef1d97e259c8ec621f32a4b0c7b26883c2ec731a60c18b22fb947679ca",
+      "bytes": 1584,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (CF4 survey overview)."
+    },
+    {
+      "path": "src/plot_desi_evolution.py",
+      "sha256": "fcc35ee48112a52b258b1beeb9535b951d4922e3dd032432dbe0bfbeae47f828",
+      "bytes": 1483,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (DESI-scale phase-drift evolution)."
+    },
+    {
+      "path": "src/plot_empirical_validation.py",
+      "sha256": "7c69525928bb689077fa6a7850c532b68e3c0e9a47f55f600d41c41846242e8b",
+      "bytes": 2513,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (empirical validation summary)."
+    },
+    {
+      "path": "src/plot_kinematics.py",
+      "sha256": "355b8f45127ed81298c1446a1dd41fb7064cceb838202a65c6dd2128d21ac3d6",
+      "bytes": 1357,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (boundary shell kinematics)."
+    },
+    {
+      "path": "src/plot_los_alignment.py",
+      "sha256": "432260e09bb62c5ee9bf45f52441fd4ccda2a4623ef7c5e19c1fbe1845c751c1",
+      "bytes": 1681,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (line-of-sight alignment systematics)."
+    },
+    {
+      "path": "src/plot_monte_carlo.py",
+      "sha256": "2d5566a75be881b59e56261b3f43c9e9e166bb862ee6eddf86ae6648381a4183",
+      "bytes": 1181,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (Monte Carlo shear-ratio distribution)."
+    },
+    {
+      "path": "src/plot_multivoid.py",
+      "sha256": "1fa7b15c1f6c44464647e0f9773a416b75599de67f44ae4c150bf9bdfef3f03c",
+      "bytes": 2348,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Multi-void summary figure generator."
+    },
+    {
+      "path": "src/plot_power_curve.py",
+      "sha256": "a917e08266b09fabe76264241e424a433da484ef80cbcaf991b0f50b9909a36d",
+      "bytes": 1378,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (statistical power curve)."
+    },
+    {
+      "path": "src/plot_void01_tensor.py",
+      "sha256": "3d0b6c6f6878fb245cca277fdbc75f52184758cfc498feb778ba9d400ea2ff1a",
+      "bytes": 2474,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Plotting script (Void 01 boundary shell tensor)."
+    },
+    {
+      "path": "src/reproduce_all.py",
+      "sha256": "47858b83bb24342f77fe5743e89944d246b9eb63ca4c1d39a9c3fa9e88649e4b",
+      "bytes": 1475,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Master reproduction pipeline."
+    },
+    {
+      "path": "src/run_dwall_lococv_.py",
+      "sha256": "ce0ef1a774c03c4b104491cfedbec8e4796b549fcae583ac3c205987d2448638",
+      "bytes": 7327,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Wall-distance leave-one-cluster-out cross-validation script."
+    },
+    {
+      "path": "src/triaxial_mc_check.py",
+      "sha256": "fed85b2df72a44c06a94e0e4d6536c9afe785ef025a6c296966fb4e4dd6d5513",
+      "bytes": 3796,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Triaxiality Monte Carlo check."
+    },
+    {
+      "path": "src/verify_coordinate_matching_.py",
+      "sha256": "79d205b7fe7ff6b9f07f813b6a864032ffa39bb3b01b5fbe54c831bd50c26fbb",
+      "bytes": 3593,
+      "dataset_version": "pipeline source",
+      "data_tier": "code",
+      "description": "Coordinate-matching verification script."
+    },
+    {
+      "path": "tests/test_phase_drift.py",
+      "sha256": "9ab798df28fcb87dec35492a4997aaab6b1fa46381cf24d550d28ef604b93b0b",
+      "bytes": 3609,
+      "dataset_version": "pytest suite",
+      "data_tier": "code",
+      "description": "Phase-drift unit tests run by CI."
     }
   ]
 }
