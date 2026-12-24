@@ -49,7 +49,7 @@
     },
     {
       "path": "data/reproduction_config_v1.5.yaml",
-      "sha256": "2fb941300b7df949386fee9711474d0ca60d0677e1223285342b703acfe91bcb",
+      "sha256": "991a275f187093247382d3dfd6a4e25293e3de51e1a9e193cf2f1603c8a3e5ae",
       "bytes": 4405,
       "dataset_version": "manuscript v7.2 config",
       "data_tier": "config",
@@ -97,7 +97,7 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "31ea62703fc1481aac6b9720f4cddd8dcbe0a4aad8032d78757b74b00e5907d3",
+      "sha256": "ac99da59d471382ecdd7156acb16f29ad8b12f430a7db96dee066e78df82fdde",
       "bytes": 776,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
@@ -177,7 +177,7 @@
     },
     {
       "path": "paper/manuscript_v1.6.tex",
-      "sha256": "b1874953d80b207ed755d6fbc337d1bd1ea314779f7c2bea5db5974cac951cfa",
+      "sha256": "9a6912ab195e2279371030ab700c8dc543528bae9050522516398a11474a8f1c",
       "bytes": 58004,
       "dataset_version": "v1.6 (added 2026-12-24)",
       "data_tier": "metadata",

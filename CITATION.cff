@@ -5,7 +5,7 @@ authors:
     given-names: "Jacob James"
     orcid: "https://orcid.org/0009-0009-7084-6523"
 title: "Cosmic Void Phase Drift"
-version: "1.6.0"
+version: "1.7.0"
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/rj553483-sys/cosmic-void-phase-drift"
