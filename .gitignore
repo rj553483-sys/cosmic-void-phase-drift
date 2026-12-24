@@ -229,3 +229,5 @@ data/raw/*.csv
 data/raw/*.fits
 data/raw/*.hdf5
 data/raw/*.h5
+
+!docs/manuscript_v1.6.pdf
