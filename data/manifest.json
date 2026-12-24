@@ -97,8 +97,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "3b022c2dc09f55a15d54858be08562ddc0cc5e03e6750c95777d0b5e16087a67",
-      "bytes": 786,
+      "sha256": "31ea62703fc1481aac6b9720f4cddd8dcbe0a4aad8032d78757b74b00e5907d3",
+      "bytes": 776,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Citation metadata (license Apache-2.0)."
@@ -113,7 +113,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "65a51127592809484d2c1c0d0b05f38b5d180c8c05a32f82baff635c726325d5",
+      "sha256": "7c06bc7b1d96c1e835fcfd33527184ece0a86acd6aa1e8a1961e788182272c78",
       "bytes": 7286,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",

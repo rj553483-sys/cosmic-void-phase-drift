@@ -9,10 +9,11 @@ version: "1.6.0"
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/rj553483-sys/cosmic-void-phase-drift"
+doi: "10.5281/zenodo.25610721"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.22236603"
-    description: "Zenodo archive of release V1.5 (latest Zenodo version; no Zenodo DOI minted for V1.6.0)"
+    value: "10.5281/zenodo.25610721"
+    description: "Zenodo archive of version 1.7.0 (this version)"
   - type: doi
     value: "10.5281/zenodo.22011409"
     description: "Zenodo concept DOI (all versions)"
