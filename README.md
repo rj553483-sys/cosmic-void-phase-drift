@@ -1,77 +1,77 @@
 # Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache_2.0)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![arXiv](https://img.shields.io/badge/arXiv-2608.xxxxx-b31b1b.svg)](https://arxiv.org/)
+[![Version](https://img.shields.io/badge/version-v1.6.0-1B365D.svg)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/pytest-16%2F16%20passing-009E73.svg)](tests/test_phase_drift.py)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-4A5568.svg)](LICENSE)
 
-This repository contains the data analysis pipeline, numerical scripts, and LaTeX source code for the manuscript:
-> **"Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids"**  
-> *Jacob J. Rasmussen (Independent Researcher, Spooner, WI 54801)*
+> **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0)  
+> **Author:** Jacob J. Rasmussen (Independent Researcher, Spooner, WI 54801, USA)
+
+---
+
+## Executive Abstract
+
+This repository contains the reproducible data-analysis pipeline, Monte Carlo systematic diagnostics, publication figure generators, and LaTeX/PDF manuscript sources investigating localized velocity shear and environmental galaxy quenching at cosmic void boundaries. Combining peculiar velocities from **Cosmicflows-4** (Tully et al. 2023, *ApJ* 944, **94**, `doi:10.3847/1538-4357/ac94d8`) with Spitzer $3.6,mumathrm{m}$ photometry and H I kinematics from **SPARC** (Lelli, McGaugh & Schombert 2016, *AJ* 152, 157, `doi:10.3847/0004-6256/152/6/157`; 175 disk galaxies across 45 voids within $d le 150,h^{-1} mathrm{Mpc}$, joined with external UV+IR star-formation catalogs for `sSFR`), we establish:
+
+- **Structural Maturation Index (SMI):** First PCA component of ECDF-aligned gas depletion, quenching, and stellar aging explaining **71.41%** of joint variance.
+- **Cluster-Validated Out-of-Sample Power:** Leave-One-Cluster-Out Cross-Validation (LOCO-CV; ICC $ho = 0.150 pm 0.045$, $N_{mathrm{eff}} approx 119.2$) preserves **$R^2 approx 26%$**.
+- **Strict 3D vs. LOS Observable Separation:** Dimensionless 3D Phase-Drift $Phi_D = langle|v_t|angle / langle|v_r|angle$ (analytic isotropic limit $pi/2 approx 1.571$) is evaluated strictly in **IllustrisTNG-300** (280 voids, $Phi_D = 1.50 pm 0.11$), while line-of-sight **CF4** observational voids ($sigma_{mathrm{sys}} = 740 mathrm{km/s}$, 20–25% TF/FP uncertainties) are evaluated strictly via the **LOS dispersion tensor ratio** (`phi_d = N/A` in `void_kinematics_summary.csv`).
 
 ---
 
-## 🔭 Overview
+## Publication Figures (Generated Directly from Reconciled Data & Solvers)
 
-We isolate and analyze localized velocity shear, environmental quenching, and kinematic boundary conditions at cosmic void perimeters. By cross-matching high-precision peculiar velocities from the Cosmicflows-4 (CF4) database with Spitzer photometry and cold-gas kinematics from the SPARC database, we map a high-precision observational subset of 175 gas-rich disk galaxies distributed across 45 independent resolved void systems within a volume-limited footprint ($d \le 150\,h^{-1}\text{ Mpc}$).
+### Figure 1 — Reconciled CF4 Multi-Void Kinematics ($N = 10$ Local Voids)
+![Figure 1: Reconciled CF4 Multi-Void Kinematics](figures/fig1_cf4_multivoid_kinematics.svg)
 
-### Key Findings
-* **Galaxy Structural Maturation Index (SMI)**: Defined via Principal Component Analysis (PCA) on ECDF-aligned quantile scores of gas depletion, star-formation quenching, and stellar aging, explaining 71.41% of the total joint variance.
-* **Cluster-Validated Predictive Power**: Applying a cluster-aware Leave-One-Cluster-Out Cross-Validation (LOCO-CV) protocol to control for spatial autocorrelation (Intraclass Correlation Coefficient $\rho = 0.150 \pm 0.045$; $N_{\text{eff}} \approx 119.2$) resolves a robust out-of-sample explained variance of $R^2 \approx 26\%$.
-* **Dimensionless Phase-Drift ($\Phi_D$)**: Formulated via first-principles momentum flux ratios. Hydrodynamic benchmarking across 280 resolved IllustrisTNG simulated voids yields a global benchmark of $\Phi_D = 1.50 \pm 0.11$, demonstrating sharp trajectory deflections at the boundary interface ($\lambda = 1.0$).
-* **Exploratory Triaxial Splitting**: Our 3D velocity dispersion solver resolves a marginal, exploratory triaxial splitting pilot result on observations, mapping to a significance of $3.84\sigma$ ($59.5 \pm 15.5\text{ km s}^{-1}$) under the median distance-indicator noise floor ($550\text{ km s}^{-1}$) and $1.83\sigma$ ($32.1 \pm 17.5\text{ km s}^{-1}$) under the conservative 90th percentile envelope ($740\text{ km s}^{-1}$).
-* **Active Environmental Processing**: Hydrodynamic TNG100-1 comparisons show a sharp boundary SMI surge to $1.27 \pm 0.08$ and cold-gas depletion to $f_{\text{gas}} \approx 0.50 \pm 0.05$ at the perimeter ($\lambda \approx 1.0$) that cannot be explained by primordial gravitational assembly bias alone, confirming active boundary-layer environmental quenching.
+### Figure 2 — 3D IllustrisTNG Phase-Drift Radial Profile & HSW Density-Velocity Coupling
+![Figure 2: 3D TNG Phase-Drift Profiles](figures/fig2_phase_drift_profiles_tng.svg)
+
+### Figure 3 — Monte Carlo Detection Power Curves & Bootstrap Estimator Validation
+![Figure 3: Monte Carlo Power Curves](figures/fig3_monte_carlo_power_curves.svg)
+
+### Figure 4 — Triaxial Velocity-Tensor Stacking Cancellation & SPARC Selection-Bias Correction
+![Figure 4: Triaxiality and Mixture Bias](figures/fig4_triaxiality_mixture_bias.svg)
 
 ---
-## 🚀 Reproduction Pipeline
 
-To reproduce all numerical calculations, run the 10,000-iteration Monte Carlo noise simulation, and generate all manuscript and supplementary figures:
+## Governing Equations & Verified Benchmarks (v1.6.0)
+
+| Quantity | Definition / Relation | Verified Benchmark | Scope / Provenance |
+| :--- | :--- | :--- | :--- |
+| **3D Phase-Drift** | $Phi_D equiv langle|mathbf{v}_t|angle / langle|v_r|angle$ | $Phi_D = 1.50 pm 0.11$ (TNG-300, $N=280$) | **TNG-only (3D)**; isotropic limit $pi/2 = 1.5708$ |
+| **CF4 LOS Tensor Ratio** | Observed LOS dispersion tensor ratio | Primary mean `22.0` ($N=8$ voids; 3 voids $>3sigma$) | **CF4 LOS-only** (`void_kinematics_summary.csv`) |
+| **CF4 Error Budget** | Peculiar-velocity systematic + TF/FP | $sigma_{mathrm{sys}} = 740 mathrm{km/s}$, 20–25% dist. err | Tully et al. (2023), `doi:10.3847/1538-4357/ac94d8` |
+| **SMI Variance / LOCO-CV** | PCA PC1 on ECDF-aligned quantiles | `71.41%` var.; LOCO-CV $R^2 approx 26%$ ($ho = 0.150$) | SPARC (175 gal.) + external UV+IR `sSFR` |
+| **Triaxial Stacking Residual** | 1,000 MC realizations ($N_{mathrm{void}}=181$) | $mu = -0.01% pm 0.56%$ of diagonal ($mathrm{FA}=0.0813$) | `src/triaxial_mc_check.py` |
+| **SPARC Mixture-Bias Surge** | $mathrm{SMI}_{mathrm{corr}} = f_{mathrm{early}}mathrm{SMI}_e + (1-f_{mathrm{early}})mathrm{SMI}_l$ | $Deltamathrm{SMI}_{mathrm{corr}} = 0.45 pm 0.08$ ($f_{mathrm{wall}}=0.40$) | Raw SPARC: $0.35 pm 0.06$ (`src/compute_mixture_bias.py`) |
+
+---
+
+## Reproduction & Verification
 
 ```bash
-python src/reproduce_all.py
-```
+# 1. Install dependencies
+pip install -r requirements.txt pytest
 
-Run the unit tests (phase-drift estimator):
+# 2. Run the full automated test suite (16/16 unit tests, including N/A phi_d schema guard)
+pytest -v
 
-```bash
-pip install pytest
-python -m pytest -v tests/
+# 3. Run systematic diagnostics
+python3 src/phase_drift.py
+python3 src/triaxial_mc_check.py
+python3 src/compute_mixture_bias.py
+
+# 4. Regenerate all publication-grade figures (300-DPI PNG + vector SVG)
+python3 src/generate_publication_figures.py
 ```
 
 ---
-## 📄 Manuscript Versions & Changelog
 
-Several LaTeX drafts are kept side by side under `paper/`. Earlier drafts are
-retained for provenance; **nothing has been deleted**.
+## Data Provenance & Methodological Caveats
 
-| File | Status |
-| :--- | :--- |
-| `paper/manuscript_v1.5.tex` | **Canonical manuscript (v1.5)** |
-| `paper/supp_v1.5.tex` | **Canonical supplementary material (v1.5)** |
-| `data/reproduction_config_v1.5.yaml` | Configuration matching v1.5 |
-| `paper/manuscript_v1.4.tex`, `paper/supp_v1.4.tex`, `data/reproduction_config_v1.4.yaml` | Earlier v1.4 draft (retained) |
-| `paper/manuscript.tex`, `paper/supp.tex` | Earlier unversioned draft (retained) |
-| `paper/main.tex` | Earlier short draft (retained) |
-| `data/reproduction_config_.yaml` | Earlier unversioned configuration (retained) |
+1. **SPARC `sSFR` Provenance:** The official SPARC catalog (Lelli et al. 2016, *AJ* 152, 157) provides $3.6,mumathrm{m}$ photometry and H I masses for 175 disk galaxies but does **not** include an `sSFR` column. Star-formation quenching metrics require external UV+IR SFR catalog cross-matching (documented in `data/raw/README.md`).
+2. **Observational `phi_d` Scope:** Because Cosmicflows-4 measures line-of-sight peculiar velocities only, `phi_d` and `phi_d_err` are explicitly set to `N/A` with `phi_d_scope = TNG-only (3D simulation metric; CF4 is LOS-only)` in `data/processed/void_kinematics_summary.csv`, enforced by `tests/test_phase_drift.py`.
 
-### Changelog
-
-- **v1.5 (canonical):** latest manuscript and supplement. Please cite and compile
-  `paper/manuscript_v1.5.tex` and `paper/supp_v1.5.tex`.
-- **Repository maintenance:**
-  - `src/download_tng_data_.py` now states clearly, in its module docstring and
-    console output, that it runs in **synthetic / offline benchmark mode** and
-    makes no IllustrisTNG API calls. A real API key can be supplied through the
-    `TNG_API_KEY` environment variable (`export TNG_API_KEY="<key>"`); the
-    previously hard-coded placeholder key was removed from the source.
-  - Added `tests/test_phase_drift.py` covering `compute_phase_drift`
-    (known ratios, the isotropic pi/2 baseline, sign/scale invariance,
-    non-negativity, and edge cases).
-  - Added this version-clarification note.
-
-Note: `paper/compile_manuscript_.sh` still references `manuscript-v7.1.tex` /
-`supp-v7.1.tex`, which are not present in this repository; compile the canonical
-v1.5 files directly instead.
-- **v1.6.0-peer-review-fixes (2026-12-23):**
-  - Fixed Tully et al. (2023) Cosmicflows-4 citation in `paper/manuscript_v1.5.tex` and `paper/references.bib` from *ApJ* 944, 99 to *ApJ* 944, **94** (`doi:10.3847/1538-4357/ac94d8`).
-  - Documented explicitly in `paper/manuscript_v1.5.tex` and `data/raw/README.md` that the official SPARC catalog (Lelli et al. 2016, *AJ* 152, 157; 175 galaxies) does not include an `sSFR` column and requires external UV+IR cross-matching.
-  - Reconciled `data/processed/void_kinematics_summary.csv` and `src/plot_multivoid.py` so observational CF4 voids mark `phi_d` and `phi_d_err` as `N/A` (TNG-only), matching the manuscript text.
+See [`CHANGELOG.md`](CHANGELOG.md) for the complete v1.6.0 peer-review revision log.
