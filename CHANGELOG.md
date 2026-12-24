@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Portability Fix: src/verify_coordinate_matching_.py - 2026-12-24
+
+- Replaced the hardcoded machine-local /workspace/knowledge/zobov_void_barycenters_cf4.csv path with the repo-relative default data/processed/zobov_void_barycenters_cf4.csv (resolved from the script location, independent of the working directory). The catalog can be overridden with --voids-file PATH or the ZOBOV_VOIDS_CSV environment variable.
+- Removed the silent random-coordinate fallback: a missing catalog now raises FileNotFoundError with the searched path and override instructions. With --allow-synthetic, the script now loads the 281 bundled barycenter rows (previously it silently fell back to 10 random rows).
+- The script remains quarantined (exit status 2 unless --allow-synthetic is passed). data/manifest.json checksum for the script refreshed. No scientific results changed.
+
 ## [1.7.0] — 2026-12-24 (Ground-Truth Observational Remediation)
 
 ### Added

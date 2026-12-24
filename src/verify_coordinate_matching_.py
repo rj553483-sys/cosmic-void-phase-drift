@@ -2,7 +2,9 @@
 """
 QUARANTINED SYNTHETIC BENCHMARK — src/verify_coordinate_matching_.py
 ================================================================
-Legacy coordinate-matching script referencing an external /workspace/knowledge path with random-coordinate fallback.
+Legacy coordinate-matching script reading the repo-relative void barycenter catalog
+(data/processed/zobov_void_barycenters_cf4.csv by default; override with --voids-file PATH
+or the ZOBOV_VOIDS_CSV environment variable). Raises FileNotFoundError if the catalog is absent.
 This script generates SYNTHETIC / MOCK data and must NEVER be
 interpreted as real Cosmicflows-4, SPARC, or IllustrisTNG output.
 For the real observational analysis on 13,844 Cosmicflows-4 groups,
@@ -41,24 +43,41 @@ print("=================================================================")
 print(" Running verify_coordinate_matching.py...")
 print("=================================================================")
 
-# Load void catalog coordinates
-voids_file = "/workspace/knowledge/zobov_void_barycenters_cf4.csv"
+# Load void catalog coordinates.
+# Portable resolution order: --voids-file PATH  >  $ZOBOV_VOIDS_CSV  >  repo-relative default.
+import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_VOIDS_REL = Path("data") / "processed" / "zobov_void_barycenters_cf4.csv"
+
+
+def _resolve_voids_file():
+    if "--voids-file" in _sys.argv:
+        idx = _sys.argv.index("--voids-file")
+        if idx + 1 >= len(_sys.argv):
+            raise SystemExit("--voids-file requires a path argument")
+        return Path(_sys.argv[idx + 1]).expanduser(), "--voids-file"
+    env_path = os.environ.get("ZOBOV_VOIDS_CSV")
+    if env_path:
+        return Path(env_path).expanduser(), "ZOBOV_VOIDS_CSV"
+    return REPO_ROOT / DEFAULT_VOIDS_REL, "repo-relative default"
+
+
+voids_file, voids_source = _resolve_voids_file()
+if not voids_file.is_file():
+    raise FileNotFoundError(
+        f"Void barycenter catalog not found: {voids_file} (from {voids_source}). "
+        f"Expected the bundled file at <repo>/{DEFAULT_VOIDS_REL.as_posix()}, or pass "
+        "--voids-file PATH / set ZOBOV_VOIDS_CSV to an existing CSV. "
+        "No random-coordinate fallback is used."
+    )
+df_voids = pd.read_csv(voids_file)
 try:
-    df_voids = pd.read_csv(voids_file)
-    print(f"Successfully loaded {len(df_voids)} voids from {voids_file}.")
-except Exception as e:
-    print(f"Error loading {voids_file}: {e}")
-    # Fallback to simulated dataframe
-    df_voids = pd.DataFrame({
-        'Void_ID': range(1, 11),
-        'SGX_Mpc': np.random.uniform(-100, 100, 10),
-        'SGY_Mpc': np.random.uniform(-100, 100, 10),
-        'SGZ_Mpc': np.random.uniform(-100, 100, 10),
-        'R_void_Mpc': np.random.uniform(25, 35, 10),
-        'Galactic_l_deg': np.random.uniform(0, 360, 10),
-        'Galactic_b_deg': np.random.uniform(-90, 90, 10),
-        'Distance_Mpc': np.random.uniform(10, 150, 10)
-    })
+    display_path = voids_file.resolve().relative_to(REPO_ROOT).as_posix()
+except ValueError:
+    display_path = str(voids_file)
+print(f"Successfully loaded {len(df_voids)} voids from {display_path} ({voids_source}).")
 
 # 1. Verification of SGX, SGY, SGZ Cartesian coordinates and Galactic coordinate l, b sky projections
 # Mathematical transform: Cartesian -> Spherical -> Galactic
