@@ -21,4 +21,6 @@ jobs:
           pip install -r requirements.txt
       - name: Run verification and tests
         run: |
-          pytest -v
+          python -m pytest -v
+      - name: Validate data/manifest.json (schema + SHA-256)
+        run: python scripts/validate_manifest.py

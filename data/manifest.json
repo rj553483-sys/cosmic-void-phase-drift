@@ -1,0 +1,69 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "repository": "cosmic-void-phase-drift",
+  "generated": "2026-12-24",
+  "hash_algorithm": "sha256",
+  "validation": "python scripts/validate_manifest.py (also run in GitHub Actions CI)",
+  "data_tier_definitions": {
+    "raw": "Primary observational / experimental records as distributed by the source archive.",
+    "summary": "Derived, aggregated, or solver-generated values (not primary records).",
+    "config": "Reproduction / configuration inputs.",
+    "metadata": "Descriptive documentation about data access.",
+    "code": "Solver or verification source whose embedded constants are provenance inputs.",
+    "figure": "Committed vector figure generated from the solvers."
+  },
+  "notes": [
+    "data_tier: no file in this repository is raw CF4 or IllustrisTNG300 data. All processed tables are summary-tier.",
+    "Raw Cosmicflows-4 + IllustrisTNG300 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status)."
+  ],
+  "files": [
+    {
+      "path": "data/processed/void_kinematics_summary.csv",
+      "sha256": "826ca58aad426ab8090a9c24a67c17114b807c3177f0c3752eb316ff249be1c9",
+      "bytes": 1090,
+      "dataset_version": "v1.6.0",
+      "data_tier": "summary",
+      "description": "Per-void kinematic summary (N = 10 local voids); phi_d / phi_d_err are N/A for CF4 (LOS-only) and flagged TNG-only."
+    },
+    {
+      "path": "data/processed/zobov_void_barycenters_cf4.csv",
+      "sha256": "6482a6ed66c58fc56538a29c460f43143d7e6f48fdf09de09f8771d50514b1fd",
+      "bytes": 20396,
+      "dataset_version": "v1.6.0",
+      "data_tier": "summary",
+      "description": "ZOBOV void barycenters derived from Cosmicflows-4 group positions (processed catalog, not the raw CF4 release)."
+    },
+    {
+      "path": "data/raw/README.md",
+      "sha256": "17e650bd3c2a026fd5047900195c3870f2bc6dd692b97da31edcd9a4a04bfb26",
+      "bytes": 1575,
+      "dataset_version": "v1.6.0",
+      "data_tier": "metadata",
+      "description": "Access instructions for raw CF4 (EDD), DESI DR1 and SPARC catalogs; raw catalogs are not tracked in git."
+    },
+    {
+      "path": "data/reproduction_config_v1.5.yaml",
+      "sha256": "2fb941300b7df949386fee9711474d0ca60d0677e1223285342b703acfe91bcb",
+      "bytes": 4405,
+      "dataset_version": "manuscript v7.2 config",
+      "data_tier": "config",
+      "description": "Reproduction configuration (current)."
+    },
+    {
+      "path": "data/reproduction_config_v1.4.yaml",
+      "sha256": "f74977349b9b188c9345bc5abfb850c14604550e014e7205141bac93667e10f2",
+      "bytes": 4405,
+      "dataset_version": "manuscript v7.2 config (older filename)",
+      "data_tier": "config",
+      "description": "Older-named reproduction configuration retained; differs from v1.5 only in header comments / archive DOIs."
+    },
+    {
+      "path": "data/reproduction_config_.yaml",
+      "sha256": "11821a88cc6682e952f2bad4ce64ecdcb3589e43343b51c9111065b9852db0e1",
+      "bytes": 4315,
+      "dataset_version": "manuscript v6.6 config (legacy)",
+      "data_tier": "config",
+      "description": "Legacy v6.6 reproduction configuration retained for provenance."
+    }
+  ]
+}

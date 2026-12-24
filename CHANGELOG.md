@@ -1,5 +1,13 @@
 # Changelog
 
+## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
+
+- Added Tier 1 Scope & Status banner with validity boundary (raw CF4 + TNG300 ingestion required before MNRAS/ApJ) and code vs. prose/figures licensing note.
+- Added `data/manifest.json` (SHA-256, dataset versions, `data_tier` raw/summary labels) and `scripts/validate_manifest.py`.
+- CI: `pytest -v` -> `python -m pytest -v`, plus manifest validation step; extended `.gitignore` artifact policy.
+- Fixed `CITATION.cff` license `MIT` -> `Apache-2.0` to match the Apache 2.0 `LICENSE`.
+
+
 All notable changes to **Cosmic Void Phase-Drift** are documented in this file.
 
 ## [v1.6.0-peer-review-fixes] - 2026-12-23

@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project artifact policy (added 2026-12-24)
+# Locally generated binary artifacts are rebuilt from source and not tracked.
+figures/*_300dpi.png
+figures/*.png
+paper/*.pdf
+docs/*.pdf
+*.vcd
+# Large raw catalogs are kept outside git; see data/raw/README.md
+data/raw/*.csv
+data/raw/*.fits
+data/raw/*.hdf5
+data/raw/*.h5
