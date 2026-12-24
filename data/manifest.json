@@ -65,8 +65,8 @@
     },
     {
       "path": "data/reproduction_config_.yaml",
-      "sha256": "11821a88cc6682e952f2bad4ce64ecdcb3589e43343b51c9111065b9852db0e1",
-      "bytes": 4315,
+      "sha256": "47d567b3e14db4febf8e7eaa9ad85f0ef9c31a9e91b80e152f57e348dbef7222",
+      "bytes": 4316,
       "dataset_version": "manuscript v6.6 config (legacy)",
       "data_tier": "legacy_config",
       "description": "Legacy v6.6 reproduction configuration retained for provenance."
@@ -153,7 +153,7 @@
     },
     {
       "path": "paper/main.tex",
-      "sha256": "ca2ee5964781b36db206bf4472150910404910d8877800e51cb5e3af1d59d48b",
+      "sha256": "a243436ddbac430fb5ef80d13c6c337a9076088120af16d23805a11bb166994a",
       "bytes": 37635,
       "dataset_version": "2026-08-19 draft",
       "data_tier": "archival_draft",
@@ -161,11 +161,11 @@
     },
     {
       "path": "paper/manuscript.tex",
-      "sha256": "d583b497dae10fafff26018c610eb33c20ed690201b87c589abe54bd209443b5",
-      "bytes": 55108,
+      "sha256": "9a8545eac75ac90618e98acea6cde6a8e1394a0d2e32c69b91ea550606ffb651",
+      "bytes": 55110,
       "dataset_version": "2026-08-31 draft",
       "data_tier": "archival_draft",
-      "description": "Earlier manuscript draft retained for provenance; differs from manuscript_v1.4.tex only in the FAIR/archive DOI paragraph (OSF K3B8W / Zenodo 1084203 vs OSF PXGTA / GitHub / Zenodo 22215776)."
+      "description": "Earlier manuscript draft retained for provenance; differs from manuscript_v1.4.tex only in the FAIR/archive DOI paragraph (OSF K3B8W / Zenodo concept DOI 10.5281/zenodo.22011409 vs OSF PXGTA / GitHub / Zenodo 22215776; the unrelated foreign DOI previously cited in this draft was replaced by the concept DOI on 2026-12-24)."
     },
     {
       "path": "paper/manuscript_v1.4.tex",
@@ -193,8 +193,8 @@
     },
     {
       "path": "paper/supp.tex",
-      "sha256": "d592feb88477c7bf8ec2a6403f2006f9271eb47c16f0130e9cb932feb564bba0",
-      "bytes": 23588,
+      "sha256": "5407020f934325c9ab933dd7566ee7f83fe90795aeeb3c0d769cda7ba8c6d9cb",
+      "bytes": 23590,
       "dataset_version": "2026-08-31 supplement draft",
       "data_tier": "archival_draft",
       "description": "Earlier supplementary-material draft retained for provenance; differs from supp_v1.5.tex only in the FAIR/archive DOI paragraph."
