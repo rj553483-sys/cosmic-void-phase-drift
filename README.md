@@ -28,3 +28,46 @@ To reproduce all numerical calculations, run the 10,000-iteration Monte Carlo no
 
 ```bash
 python src/reproduce_all.py
+```
+
+Run the unit tests (phase-drift estimator):
+
+```bash
+pip install pytest
+python -m pytest -v tests/
+```
+
+---
+## 📄 Manuscript Versions & Changelog
+
+Several LaTeX drafts are kept side by side under `paper/`. Earlier drafts are
+retained for provenance; **nothing has been deleted**.
+
+| File | Status |
+| :--- | :--- |
+| `paper/manuscript_v1.5.tex` | **Canonical manuscript (v1.5)** |
+| `paper/supp_v1.5.tex` | **Canonical supplementary material (v1.5)** |
+| `data/reproduction_config_v1.5.yaml` | Configuration matching v1.5 |
+| `paper/manuscript_v1.4.tex`, `paper/supp_v1.4.tex`, `data/reproduction_config_v1.4.yaml` | Earlier v1.4 draft (retained) |
+| `paper/manuscript.tex`, `paper/supp.tex` | Earlier unversioned draft (retained) |
+| `paper/main.tex` | Earlier short draft (retained) |
+| `data/reproduction_config_.yaml` | Earlier unversioned configuration (retained) |
+
+### Changelog
+
+- **v1.5 (canonical):** latest manuscript and supplement. Please cite and compile
+  `paper/manuscript_v1.5.tex` and `paper/supp_v1.5.tex`.
+- **Repository maintenance:**
+  - `src/download_tng_data_.py` now states clearly, in its module docstring and
+    console output, that it runs in **synthetic / offline benchmark mode** and
+    makes no IllustrisTNG API calls. A real API key can be supplied through the
+    `TNG_API_KEY` environment variable (`export TNG_API_KEY="<key>"`); the
+    previously hard-coded placeholder key was removed from the source.
+  - Added `tests/test_phase_drift.py` covering `compute_phase_drift`
+    (known ratios, the isotropic pi/2 baseline, sign/scale invariance,
+    non-negativity, and edge cases).
+  - Added this version-clarification note.
+
+Note: `paper/compile_manuscript_.sh` still references `manuscript-v7.1.tex` /
+`supp-v7.1.tex`, which are not present in this repository; compile the canonical
+v1.5 files directly instead.
