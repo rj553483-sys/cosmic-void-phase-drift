@@ -16,10 +16,11 @@
     "documentation": "Repository documentation, licensing, citation, or dependency/build metadata."
   },
   "notes": [
-    "data_tier: before 2026-12-24 no file in this repository was raw CF4 or IllustrisTNG300 data; since then data/external/cf4_groups_dist_le_150mpc.csv holds a raw-tier public CF4 group slice (see note below). All processed void tables remain summary-tier.",
-    "Raw Cosmicflows-4 + IllustrisTNG300 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status).",
+    "data_tier: before 2026-12-24 no file in this repository was raw CF4 or IllustrisTNG100-1 data; since then data/external/cf4_groups_dist_le_150mpc.csv holds a raw-tier public CF4 group slice (see note below). All processed void tables remain summary-tier.",
+    "Raw Cosmicflows-4 + IllustrisTNG100-1 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status).",
     "Coverage: every tracked file in this repository is listed except data/manifest.json itself (a manifest cannot checksum itself). Historical drafts are retained, not deleted, and labelled archival_draft / legacy_config.",
-    "2026-12-24: data/external/cf4_groups_dist_le_150mpc.csv is the first raw-tier file in this repository (public VizieR CF4 group catalog, distance-limited). The processed void tables remain summary-tier; void finding has not yet been re-run on the raw CF4 slice."
+    "2026-12-24: data/external/cf4_groups_dist_le_150mpc.csv is the first raw-tier file in this repository (public VizieR CF4 group catalog, distance-limited). The processed void tables remain summary-tier; void finding has not yet been re-run on the raw CF4 slice.",
+    "v1.7.0 remediation (2026-12-24): added deterministic selection-weighted 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline (src/cf4_real_void_analysis.py) operating directly on the 13,844 real CF4 groups, producing data/processed/cf4_real_spherical_voids_zspace.csv (77 voids) and data/processed/cf4_real_void_kinematics_results.json."
   ],
   "files": [
     {
@@ -88,8 +89,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "709fcd6627348509403061a15df16e9368a4af5e339fcdb3541b6cd6bf58d836",
-      "bytes": 4975,
+      "sha256": "1e2bd4889fa6064a0ddfc97206557c23cacb833ab8a35f8c6c236694784503c7",
+      "bytes": 4436,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository changelog."
@@ -112,8 +113,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "66c71bda6e14a0d5d090fa9f3db8b6b73f21259241c3481308739e0e26882c12",
-      "bytes": 7012,
+      "sha256": "65a51127592809484d2c1c0d0b05f38b5d180c8c05a32f82baff635c726325d5",
+      "bytes": 7286,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository README."
@@ -160,32 +161,32 @@
     },
     {
       "path": "paper/manuscript.tex",
-      "sha256": "3e1e8b9c17484f0569e6ea0f2779d5868bd37155dd54dcf92adcaa573f5dae2d",
-      "bytes": 55020,
+      "sha256": "d583b497dae10fafff26018c610eb33c20ed690201b87c589abe54bd209443b5",
+      "bytes": 55108,
       "dataset_version": "2026-08-31 draft",
       "data_tier": "archival_draft",
       "description": "Earlier manuscript draft retained for provenance; differs from manuscript_v1.4.tex only in the FAIR/archive DOI paragraph (OSF K3B8W / Zenodo 1084203 vs OSF PXGTA / GitHub / Zenodo 22215776)."
     },
     {
       "path": "paper/manuscript_v1.4.tex",
-      "sha256": "d66b14ccc3fbc97d78c9cffa33ee7cd552bcb6f6bab00f2b855ec832b4ab14fc",
-      "bytes": 55159,
+      "sha256": "6025cb6caa425e502b4aae94fd9b0c56eb1150b046e30efe7c85e6da6005f71f",
+      "bytes": 55247,
       "dataset_version": "v1.4 draft (2026-08-31)",
       "data_tier": "archival_draft",
       "description": "Earlier manuscript draft retained for provenance."
     },
     {
       "path": "paper/manuscript_v1.6.tex",
-      "sha256": "c6ddacf01d4c1fd7aae1c43b99824ad1ce9fbac00d2d69422064e19b0734beae",
-      "bytes": 56639,
+      "sha256": "b1874953d80b207ed755d6fbc337d1bd1ea314779f7c2bea5db5974cac951cfa",
+      "bytes": 58004,
       "dataset_version": "v1.6 (added 2026-12-24)",
       "data_tier": "metadata",
       "description": "Current manuscript LaTeX source (README: Version 1.6.0)."
     },
     {
       "path": "paper/references.bib",
-      "sha256": "c1a8af7b9642045aa62a3548dfa133cba07ddcfc1c9b810a1c0170469681a419",
-      "bytes": 1742,
+      "sha256": "89e559bd6e68542472926f8e6bf161e831656225900b8d39133f32d1b3faa8f1",
+      "bytes": 3105,
       "dataset_version": "repository bibliography",
       "data_tier": "metadata",
       "description": "BibTeX bibliography used by the manuscript sources."
@@ -240,16 +241,16 @@
     },
     {
       "path": "src/download_tng_data_.py",
-      "sha256": "1d4c4d2972b20e7fb66bcc771966a528d5874298e20dfb0ba4c7fb99920fa4ef",
-      "bytes": 5398,
+      "sha256": "fa8ccee681f45c7d783309839ef91dbb3f937402e4911298ea70de8d9af8e0d4",
+      "bytes": 6497,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "IllustrisTNG data download helper (a.k.a. download_tng_data_v2)."
     },
     {
       "path": "src/generate_publication_figures.py",
-      "sha256": "ddcffa6a0c1452f5cfb9fdfcb4f95f40a0b86c72671159ed6e42f9700c89dbba",
-      "bytes": 15556,
+      "sha256": "1de5f538a2d9b1ff3dd5c3e4e9f06dee688bd6bbc51b6707b4a31089f5a908b0",
+      "bytes": 15574,
       "dataset_version": "v1.6.0",
       "data_tier": "code",
       "description": "Publication figure generator."
@@ -264,8 +265,8 @@
     },
     {
       "path": "src/phase_drift.py",
-      "sha256": "41aecf6289fc86f2c0737e6d16ec23ff5a0655acffa226640ba8c926a2f554eb",
-      "bytes": 1640,
+      "sha256": "d361ae4d3e462ca428cefe07fae6e71328faceca052b6cc8d21740aa2e9cbab2",
+      "bytes": 3863,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "Core phase-drift (Phi_D) kinematic estimator."
@@ -344,48 +345,48 @@
     },
     {
       "path": "src/reproduce_all.py",
-      "sha256": "47858b83bb24342f77fe5743e89944d246b9eb63ca4c1d39a9c3fa9e88649e4b",
-      "bytes": 1475,
+      "sha256": "6a5fab4fcce7040cba9922a3f8ce6e9eb456734b8ba3a8bb528cf88167af5394",
+      "bytes": 1586,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "Master reproduction pipeline."
     },
     {
       "path": "src/run_dwall_lococv_.py",
-      "sha256": "ce0ef1a774c03c4b104491cfedbec8e4796b549fcae583ac3c205987d2448638",
-      "bytes": 7327,
+      "sha256": "ee2dde646ce919678c3c05a006729a30dbaf7fe833a5e366a01dfb463778ceec",
+      "bytes": 8399,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "Wall-distance leave-one-cluster-out cross-validation script."
     },
     {
       "path": "src/triaxial_mc_check.py",
-      "sha256": "fed85b2df72a44c06a94e0e4d6536c9afe785ef025a6c296966fb4e4dd6d5513",
-      "bytes": 3796,
+      "sha256": "3ac0689245ff7ae274c2fe6fe69e8c3b7ddab4cf0c31d7e4143eb25aba61f2c7",
+      "bytes": 4145,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "Triaxiality Monte Carlo check."
     },
     {
       "path": "src/verify_coordinate_matching_.py",
-      "sha256": "79d205b7fe7ff6b9f07f813b6a864032ffa39bb3b01b5fbe54c831bd50c26fbb",
-      "bytes": 3593,
+      "sha256": "d6732c2367e8750b66f50e13813a76c252fbae9aaffac324c3840594d2193aa3",
+      "bytes": 4703,
       "dataset_version": "pipeline source",
       "data_tier": "code",
       "description": "Coordinate-matching verification script."
     },
     {
       "path": "tests/test_phase_drift.py",
-      "sha256": "9ab798df28fcb87dec35492a4997aaab6b1fa46381cf24d550d28ef604b93b0b",
-      "bytes": 3609,
+      "sha256": "37f000259561b2820125a898b610bc3d4a72f81371afe40358d50b0e04183246",
+      "bytes": 4853,
       "dataset_version": "pytest suite",
       "data_tier": "code",
       "description": "Phase-drift unit tests run by CI."
     },
     {
       "path": ".zenodo.json",
-      "sha256": "724b7d97710c671b8dc0b39f93390cad448f1d6af7bd1325a2978f7dd2ef3679",
-      "bytes": 845,
+      "sha256": "4b453c27c89e4d8fc3dec8e8e01916e9a024692e91ac87333bddb7869956119e",
+      "bytes": 967,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Zenodo deposition metadata (.zenodo.json)."
@@ -429,6 +430,38 @@
       "dataset_version": "v1.6.0",
       "data_tier": "code",
       "description": "Unit tests for the CF4 ingestion parser, committed slice checksums and the peer-benchmark schema."
+    },
+    {
+      "path": "src/cf4_real_void_analysis.py",
+      "dataset_version": "v1.7.0",
+      "data_tier": "code",
+      "description": "Deterministic selection-weighted 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline on 13,844 real CF4 groups.",
+      "sha256": "706cc061538aae9080fb3b83e46d87ddda2b9b488d0b42f1997485123f044333",
+      "bytes": 25623
+    },
+    {
+      "path": "data/processed/cf4_real_spherical_voids_zspace.csv",
+      "dataset_version": "v1.7.0",
+      "data_tier": "summary",
+      "description": "77 real redshift-space spherical voids (delta <= -0.50, |GLAT| >= 15 deg, N_exp >= 15) derived deterministically from data/external/cf4_groups_dist_le_150mpc.csv.",
+      "sha256": "dbc643bac28f71de3c9d8a2b539937b51063626ce7c3fc6aa07a1ede5885aa65",
+      "bytes": 5705
+    },
+    {
+      "path": "data/processed/cf4_real_void_kinematics_results.json",
+      "dataset_version": "v1.7.0",
+      "data_tier": "summary",
+      "description": "Full empirical CF4 void kinematics report: 3D bulk-flow dipole, stacked radial outflow, LOS L1/L2 dispersion anisotropy, jackknife SEs, 200 velocity-shuffle nulls, and 100 random-center nulls.",
+      "sha256": "7c7f2a1f028ad688d5994cbe0d0bfb0ee996e82d7bec5baf8f6efdf0feff3425",
+      "bytes": 6770
+    },
+    {
+      "path": "tests/test_cf4_real_void_analysis.py",
+      "dataset_version": "v1.7.0",
+      "data_tier": "code",
+      "description": "Unit and reproducibility tests for src/cf4_real_void_analysis.py, synthetic-script quarantine guards, and manuscript ORCID/citation hygiene.",
+      "sha256": "befc0001535118a3b72ec32d23c22a3b9efb9858df5ad49658b40a30f43934f6",
+      "bytes": 4130
     }
   ]
 }

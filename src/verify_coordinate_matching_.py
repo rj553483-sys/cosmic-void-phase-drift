@@ -1,5 +1,29 @@
 #!/usr/bin/env python3
 """
+QUARANTINED SYNTHETIC BENCHMARK — src/verify_coordinate_matching_.py
+================================================================
+Legacy coordinate-matching script referencing an external /workspace/knowledge path with random-coordinate fallback.
+This script generates SYNTHETIC / MOCK data and must NEVER be
+interpreted as real Cosmicflows-4, SPARC, or IllustrisTNG output.
+For the real observational analysis on 13,844 Cosmicflows-4 groups,
+run:  python src/cf4_real_void_analysis.py
+
+To execute this legacy synthetic benchmark intentionally, pass:
+    python src/verify_coordinate_matching_.py --allow-synthetic
+"""
+
+import sys as _sys
+
+if __name__ == "__main__" and "--allow-synthetic" not in _sys.argv:
+    _sys.stderr.write(
+        "[QUARANTINED] src/verify_coordinate_matching_.py generates SYNTHETIC mock data (not real CF4/SPARC/TNG).\n"
+        "Use `python src/cf4_real_void_analysis.py` for the real CF4 observational pipeline,\n"
+        "or re-run with `--allow-synthetic` to run the legacy offline benchmark.\n"
+    )
+    _sys.exit(2)
+
+# --- Legacy synthetic benchmark code below ---
+"""
 verify_coordinate_matching.py
 Programmatic verification of comoving Cartesian coordinate rotation matrices
 and celestial Sky projection coordinates (l, b, Distance) between the Cosmicflows-4 (CF4) database 

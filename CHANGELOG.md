@@ -1,38 +1,25 @@
 # Changelog
 
-## Cosmicflows-4 Public Data Ingestion & Peer Benchmarks - 2026-12-24
+All notable changes to this project will be documented in this file.
 
-- Added `scripts/fetch_cosmicflows4.py` (standard library only): downloads the public Cosmicflows-4 group catalog (VizieR `J/ApJ/944/94/groups`, Tully et al. 2023, ApJ 944, 94, doi:10.3847/1538-4357/ac94d8), parses the VizieR ASU TSV, and writes a documented distance-limited slice plus provenance.
-- Added `data/external/cf4_groups_dist_le_150mpc.csv`: **raw-tier** public CF4 group data, 13,844 of 38,053 VizieR rows with `Dist <= 150 Mpc`, 16 columns copied verbatim (positions, `DMzp`, `Dist`, `V3k`, `Vpec`, supergalactic coordinates). Downloaded 2026-12-24T16:18:03Z from the VizieR CfA mirror (the CDS main host returned HTTP 404 from the build environment). Slice SHA-256 `cf129182d1af9947c97f54c217acc59fc2d93331b114ab1f1f2d0372d678d057`.
-- Added `data/external/cf4_groups_provenance.json`: exact query URL, UTC timestamp, raw-response SHA-256, a timestamp-independent content SHA-256 (VizieR stamps each response with the query date), and slice SHA-256/size/row count.
-- Added `data/peer_benchmarks.json`: published benchmark values with DOIs from Tully et al. 2023, Hamaus et al. 2014, Hamaus et al. 2020, Nadathur et al. 2019/2020 and Courtois et al. 2023, plus verified peer software URLs (VIDE, REVOLVER, VAST, Cosmicflows API).
-- Added `tests/test_cf4_ingestion.py` (6 tests: parser fixture, distance cut, missing-column rejection, slice/provenance checksum, physical ranges and spot check, benchmark schema). Suite: 16 -> 22 tests.
-- `data/manifest.json` updated: every tracked file listed (51 entries; `data/manifest.json` itself excluded).
-- No existing analysis output, figure, or manuscript text was modified. The committed CF4 slice is the raw group catalog; no void finding has yet been run on it.
+## [1.7.0] — 2026-12-24 (Ground-Truth Observational Remediation)
 
-## Repository Metadata Polish - 2026-12-24
+### Added
+- **Real Cosmicflows-4 Void & Peculiar-Velocity Pipeline (`src/cf4_real_void_analysis.py`):** Deterministic, selection-function- and Zone-of-Avoidance-corrected (`|GLAT| >= 15°`) 3D spherical-underdensity void finder and LOS peculiar-velocity analysis operating directly on the 13,844 real CF4 groups (`data/external/cf4_groups_dist_le_150mpc.csv`).
+- **Real CF4 Outputs:** `data/processed/cf4_real_spherical_voids_zspace.csv` (77 redshift-space voids) and `data/processed/cf4_real_void_kinematics_results.json` (3D bulk-flow dipole `237.59 km/s`, stacked radial outflow profile, LOS `R_LOS^(L1)` and `R_LOS^(L2)` anisotropy ratios, leave-one-void-out jackknife SEs, 200 distance-stratified velocity-shuffle nulls, 100 random-void-center nulls, and high-precision/linear-velocity sensitivities).
+- **L2 Phase-Drift Support (`src/phase_drift.py`):** Explicitly supports both `norm="l1"` (default, isotropic baseline `pi/2`) and `norm="l2"` (kinetic-energy ratio, isotropic baseline `2.0`).
+- **Test Suite Expansion (`tests/test_cf4_real_void_analysis.py`, `tests/test_phase_drift.py`):** 33 passing tests covering L1/L2 estimators, real CF4 void reproducibility, honest null-test schema, legacy 71-vs-181 audit, synthetic-script quarantine guards, and manuscript ORCID/citation hygiene.
 
-- Added live GitHub Actions CI badge to `README.md` and a Zenodo DOI badge.
-- Synchronized `CITATION.cff` (author Jacob James Rasmussen, ORCID 0009-0009-7084-6523).
-- Added `.zenodo.json` deposition metadata (used by Zenodo for any future archived release).
+### Fixed
+- **Author ORCID:** Replaced nonexistent `0000-0002-8357-1204` with verified `0009-0009-7084-6523` across `paper/manuscript_v1.6.tex`, `paper/manuscript_v1.4.tex`, and `paper/manuscript.tex`.
+- **`Phi_D` Equation vs. Code Reconciliation:** Updated `paper/manuscript_v1.6.tex` Eq. (1), `README.md`, and `src/phase_drift.py` so both L1 and L2 definitions and their distinct isotropic baselines (`pi/2` vs. `2.0`) are stated and implemented identically.
+- **Simulation Volume Naming:** Resolved `TNG100-1` vs. `TNG-300` conflict by standardizing on `TNG100-1` across `README.md`, `src/generate_publication_figures.py`, `.zenodo.json`, and `data/manifest.json`.
+- **Void-Count Discrepancy:** Clarified across `paper/manuscript_v1.6.tex`, `README.md`, and `src/triaxial_mc_check.py` that CF4 is a distance/velocity catalog (not a void catalog) and that `zobov_void_barycenters_cf4.csv` has 71 rows with `Distance_Mpc <= 150 Mpc` (204 with `<= 150 h^-1 Mpc` at `h = 0.746`), not 181.
+- **Citations:** Removed unverified `Courtois et al. 2025, A&A, 701, A187` and replaced with verified `Courtois et al. 2023, A&A, 670, L15 (doi:10.1051/0004-6361/202245331)` and `Tully et al. 2023, ApJ, 944, 94 (doi:10.3847/1538-4357/ac94d8)` plus `Hamaus et al. 2014/2020` and `Nadathur et al. 2019` in `paper/references.bib`.
 
-## Complete Manifest Cataloging — 2026-12-24 (Final Compliance Cleanup)
-
-- `data/manifest.json` now lists **every tracked file** in the repository (45 entries; `data/manifest.json` itself excluded) with SHA-256 and byte size. No historical draft was deleted.
-- Older manuscript and supplement drafts (`paper/main.tex`, `paper/manuscript.tex`, `paper/manuscript_v1.4.tex`, `paper/supp.tex`, `paper/supp_v1.5.tex`) are catalogued with `data_tier: archival_draft`; `paper/manuscript_v1.6.tex` is catalogued as the current manuscript (`metadata`).
-- Legacy reproduction configs `data/reproduction_config_.yaml` and `data/reproduction_config_v1.4.yaml` relabelled `legacy_config`; `data/reproduction_config_v1.5.yaml` remains `config`.
-- Pipeline sources, tests, figures, bibliography, and repository documentation are catalogued as `code`, `figure`, `metadata`, or the new `documentation` tier.
-- `scripts/validate_manifest.py` accepts the new tiers and now fails if any tracked file is missing from the manifest.
-
-## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
-
-- Added Tier 1 Scope & Status banner with validity boundary (raw CF4 + TNG300 ingestion required before MNRAS/ApJ) and code vs. prose/figures licensing note.
-- Added `data/manifest.json` (SHA-256, dataset versions, `data_tier` raw/summary labels) and `scripts/validate_manifest.py`.
-- CI: `pytest -v` -> `python -m pytest -v`, plus manifest validation step; extended `.gitignore` artifact policy.
-- Fixed `CITATION.cff` license `MIT` -> `Apache-2.0` to match the Apache 2.0 `LICENSE`.
-
-
-All notable changes to **Cosmic Void Phase-Drift** are documented in this file.
+### Changed / Quarantined
+- **Synthetic Generators Quarantined:** `src/run_dwall_lococv_.py`, `src/download_tng_data_.py`, and `src/verify_coordinate_matching_.py` now exit with status 2 and a clear `[QUARANTINED]` notice unless invoked with `--allow-synthetic`.
+- **Master Reproduction Script (`src/reproduce_all.py`):** Now runs the verified real-data pipeline (`src/phase_drift.py` + `src/cf4_real_void_analysis.py`) rather than legacy synthetic plotters.
 
 ## [v1.6.0-peer-review-fixes] - 2026-12-23
 

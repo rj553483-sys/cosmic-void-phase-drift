@@ -1,6 +1,6 @@
 {
   "title": "cosmic-void-phase-drift: Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids",
-  "description": "<p>Analysis pipeline and manuscript sources for kinematic phase-drift and galaxy structural maturation in cosmic voids, using processed Cosmicflows-4 void kinematics and IllustrisTNG-derived profiles with Monte Carlo checks. Raw Cosmicflows-4 and IllustrisTNG300 catalogs are not included.</p>",
+  "description": "<p>Analysis pipeline and manuscript sources for kinematic phase-drift and galaxy structural maturation in cosmic voids, including a reproducible 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline operating directly on the public Cosmicflows-4 group catalog (VizieR J/ApJ/944/94/groups, Dist <= 150 Mpc, 13,844 groups). Raw IllustrisTNG100-1 simulation snapshots are not included.</p>",
   "upload_type": "software",
   "creators": [
     {

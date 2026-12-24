@@ -1,5 +1,29 @@
 #!/usr/bin/env python3
 """
+QUARANTINED SYNTHETIC BENCHMARK — src/run_dwall_lococv_.py
+================================================================
+Simulates 175 mock galaxies across 45 mock voids with np.random; does NOT ingest real SPARC or CF4 catalogs.
+This script generates SYNTHETIC / MOCK data and must NEVER be
+interpreted as real Cosmicflows-4, SPARC, or IllustrisTNG output.
+For the real observational analysis on 13,844 Cosmicflows-4 groups,
+run:  python src/cf4_real_void_analysis.py
+
+To execute this legacy synthetic benchmark intentionally, pass:
+    python src/run_dwall_lococv_.py --allow-synthetic
+"""
+
+import sys as _sys
+
+if __name__ == "__main__" and "--allow-synthetic" not in _sys.argv:
+    _sys.stderr.write(
+        "[QUARANTINED] src/run_dwall_lococv_.py generates SYNTHETIC mock data (not real CF4/SPARC/TNG).\n"
+        "Use `python src/cf4_real_void_analysis.py` for the real CF4 observational pipeline,\n"
+        "or re-run with `--allow-synthetic` to run the legacy offline benchmark.\n"
+    )
+    _sys.exit(2)
+
+# --- Legacy synthetic benchmark code below ---
+"""
 run_dwall_lococv.py
 Observational analysis pipeline for cluster-aware Leave-One-Cluster-Out Cross-Validation (LOCO-CV)
 and Intraclass Correlation Coefficient (ICC) evaluation at cosmic void boundaries.

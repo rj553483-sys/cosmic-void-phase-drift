@@ -3,7 +3,12 @@
 triaxial_mc_check.py
 1,000-realization Monte Carlo simulation validating velocity dispersion tensor diagonalization 
 and symmetric cancellation of off-diagonal coupling terms under population stacking.
-Grounding: Cosmicflows-4 sample size (N_void = 181, N_gal_shell = 36.2).
+Grounding: Legacy v1.6.0 parametric benchmark (N_void = 181, N_gal_shell = 36).
+Note: In the committed 281-row zobov_void_barycenters_cf4.csv table, 71 voids
+have Distance_Mpc <= 150 Mpc (204 have Distance_Mpc <= 150 h^-1 Mpc at h=0.746).
+The real CF4 spherical-underdensity pipeline (src/cf4_real_void_analysis.py)
+detects N_void = 77 redshift-space voids (68 real-space voids) from the 13,844
+real Cosmicflows-4 groups.
 """
 
 import numpy as np

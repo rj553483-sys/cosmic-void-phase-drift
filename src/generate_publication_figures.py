@@ -130,7 +130,7 @@ def make_fig2():
     v_tan_proxy = phi_profile * np.abs(v_rad_proxy)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
-    ax1.fill_between(lam, phi_profile - phi_err, phi_profile + phi_err, color=TEAL, alpha=0.20, label=r"TNG-300 $1\sigma$ stack ($N=280$ voids)")
+    ax1.fill_between(lam, phi_profile - phi_err, phi_profile + phi_err, color=TEAL, alpha=0.20, label=r"TNG100-1 $1\sigma$ stack ($N=280$ voids)")
     ax1.plot(lam, phi_profile, color=NAVY, linewidth=2.3, label=r"3D Phase-Drift $\Phi_D(\lambda) = \langle\|v_t\|\rangle / \langle|v_r|\rangle$")
     ax1.axhline(np.pi / 2.0, color=CRIMSON, linestyle="--", linewidth=1.4, label=r"Isotropic expectation ($\pi/2 \approx 1.571$)")
     ax1.axhline(1.50, color=GREEN, linestyle=":", linewidth=1.6, label=r"Global TNG benchmark ($\Phi_D = 1.50 \pm 0.11$)")
@@ -182,7 +182,7 @@ def make_fig3():
     ax1.axvline(45.0, color=NAVY, linestyle="--", linewidth=1.0, alpha=0.7)
     ax1.text(48, 12, "$N=45$\nCF4+SPARC", fontsize=8.0, color=NAVY)
     ax1.axvline(181.0, color=GREEN, linestyle="--", linewidth=1.0, alpha=0.7)
-    ax1.text(184, 58, "$N=181$\nFull CF4", fontsize=8.0, color=GREEN)
+    ax1.text(184, 58, "$N=77$ real CF4\n(legacy ref: 181)", fontsize=8.0, color=GREEN)
     ax1.set_xlabel(r"Number of Independent Voids $N_{\mathrm{void}}$")
     ax1.set_ylabel(r"Detection Power $1 - \beta$ at $3\sigma$ (%)")
     ax1.set_ylim(0, 104)

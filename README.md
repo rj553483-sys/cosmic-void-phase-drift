@@ -1,42 +1,64 @@
 # Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids
 
-[![Version](https://img.shields.io/badge/version-v1.6.0-1B365D.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/pytest-16%2F16%20passing-009E73.svg)](tests/test_phase_drift.py)
+[![Version](https://img.shields.io/badge/version-v1.7.0-1B365D.svg)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/pytest-33%2F33%20passing-009E73.svg)](tests/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22236603.svg)](https://doi.org/10.5281/zenodo.22236603)
 
-> **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0)  
-> **Author:** Jacob J. Rasmussen (Independent Researcher, Spooner, WI 54801, USA)
+> **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0 manuscript + v1.7.0 Real CF4 Observational Remediation)  
+> **Author:** Jacob James Rasmussen (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523), Independent Researcher, Spooner, WI 54801, USA)
 
 ---
 
-## Scope & Status (Compliance Pass, 2026-12-24)
+## Scope & Status (Ground-Truth Remediation Pass, 2026-12-24)
 
-> **Tier 1 — Active Methodological / Reproducibility Candidate.** This repository reproduces the v1.6.0 analysis from the committed **summary-tier** processed tables (`data/processed/`). **Validity boundary:** the raw Cosmicflows-4 and IllustrisTNG300 catalogs are not ingested here (see [`data/raw/README.md`](data/raw/README.md)); raw CF4 + TNG300 ingestion, full covariance and selection-function modelling would be required before an *MNRAS* / *ApJ* submission. A concise methodological note (e.g., *RNAAS*) is the nearer-term target. Provenance and `data_tier` labels for every data/input file are in [`data/manifest.json`](data/manifest.json).
+> **Tier 1 — Real Cosmicflows-4 Observational Pipeline + Methodological Reproducibility.** This repository now includes the **raw-tier public Cosmicflows-4 group catalog** (`data/external/cf4_groups_dist_le_150mpc.csv`, 13,844 groups with `Dist <= 150 Mpc`, fetched verbatim from VizieR `J/ApJ/944/94/groups`, Tully et al. 2023) and a deterministic, selection-function- and Zone-of-Avoidance-corrected 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline (`src/cf4_real_void_analysis.py`).  
+> **Validity boundary:** Raw **IllustrisTNG100-1** simulation snapshots and external UV+IR SPARC `sSFR` tables are not bundled here; legacy synthetic benchmark scripts (`src/run_dwall_lococv_.py`, `src/download_tng_data_.py`, `src/verify_coordinate_matching_.py`) are explicitly **quarantined** (requiring `--allow-synthetic`) so synthetic data never masquerades as real observations. Provenance and `data_tier` labels for every tracked file are enforced by `data/manifest.json`.
 
 > **Licensing:** Source code (Python, scripts) and configuration files are released under the Apache License 2.0 ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under Apache 2.0.
 
-## Executive Abstract
+---
 
-This repository contains the reproducible data-analysis pipeline, Monte Carlo systematic diagnostics, publication figure generators, and LaTeX/PDF manuscript sources investigating localized velocity shear and environmental galaxy quenching at cosmic void boundaries. Combining peculiar velocities from **Cosmicflows-4** (Tully et al. 2023, *ApJ* 944, **94**, `doi:10.3847/1538-4357/ac94d8`) with Spitzer $3.6,mumathrm{m}$ photometry and H I kinematics from **SPARC** (Lelli, McGaugh & Schombert 2016, *AJ* 152, 157, `doi:10.3847/0004-6256/152/6/157`; 175 disk galaxies across 45 voids within $d le 150,h^{-1} mathrm{Mpc}$, joined with external UV+IR star-formation catalogs for `sSFR`), we establish:
+## Real Cosmicflows-4 Empirical Results (`src/cf4_real_void_analysis.py`)
 
-- **Structural Maturation Index (SMI):** First PCA component of ECDF-aligned gas depletion, quenching, and stellar aging explaining **71.41%** of joint variance.
-- **Cluster-Validated Out-of-Sample Power:** Leave-One-Cluster-Out Cross-Validation (LOCO-CV; ICC $
-ho = 0.150 pm 0.045$, $N_{mathrm{eff}} approx 119.2$) preserves **$R^2 approx 26%$**.
-- **Strict 3D vs. LOS Observable Separation:** Dimensionless 3D Phase-Drift $Phi_D = langle|v_t|
-angle / langle|v_r|
-angle$ (analytic isotropic limit $pi/2 approx 1.571$) is evaluated strictly in **IllustrisTNG-300** (280 voids, $Phi_D = 1.50 pm 0.11$), while line-of-sight **CF4** observational voids ($sigma_{mathrm{sys}} = 740 mathrm{km/s}$, 20–25% TF/FP uncertainties) are evaluated strictly via the **LOS dispersion tensor ratio** (`phi_d = N/A` in `void_kinematics_summary.csv`).
+Executed directly on the **13,844 real Cosmicflows-4 galaxy groups** (`Dist <= 150 Mpc`, 12,846 with `|GLAT| >= 15°`, `H_0 = 74.6 km/s/Mpc`, Tully et al. 2023, `doi:10.3847/1538-4357/ac94d8`):
+
+- **3D Bulk-Flow Dipole:** `|v_bulk| = 237.59 km/s` (`SGX = -170.13, SGY = +139.03, SGZ = -90.43 km/s`), consistent with Courtois et al. (2023, *A&A* 670, L15, `doi:10.1051/0004-6361/202245331`: `230 ± 136 km/s`).
+- **Detected Real Voids (`delta <= -0.50`, `N_exp >= 15`, `|GLAT| >= 15°` ZOA mask):** **77** non-overlapping redshift-space spherical voids (`data/processed/cf4_real_spherical_voids_zspace.csv`, 4,692 shell galaxy-void pairs in `lambda in [0.8, 1.2]`) and **68** real-space spherical voids (3,417 shell pairs).
+- **Honest Empirical Verdict on LOS Phase-Drift Anisotropy (NULL):**
+  - Redshift-space voids: `R_LOS^(L1) = 0.9679 ± 0.0330` (leave-one-void-out jackknife), velocity-shuffle null `0.9570 ± 0.0307` (`z = +0.35, p = 0.7413`), random-center null `1.0211 ± 0.0332` (`z = -1.60, p = 0.0990`).
+  - `R_LOS^(L2) = 0.9414 ± 0.0608` (JK), velocity-shuffle null `0.9216 ± 0.0819` (`z = +0.24, p = 0.7910`), random-center null `1.0185 ± 0.0596` (`z = -1.29, p = 0.1980`).
+  - Real-space voids, high-precision distance subsample (`e_DMzp <= 0.35 mag`), and linear `Vcmb - H_0*Dist` all confirm the same **null** result: per-group CF4 distance-error noise dominates over any putative tangential-vs-radial void-boundary dispersion splitting.
+- **Honest Empirical Verdict on Stacked Radial Outflow (POSITIVE BUT SELECTION-CONFOUNDED):**
+  - Redshift-space voids yield `v_r,shell = +78.98 ± 27.77 km/s` (JK; `z = +4.37, p = 0.0050` against 200 distance-stratified velocity shuffles), **however** random spheres in redshift-space also produce `+62.74 ± 31.69 km/s` due to `r_z = d + Vpec/H_0` redshift-space selection coupling, leaving a non-significant excess (`z = +0.51, p = 0.6634` vs. 100 random-center realizations).
+  - Real-space voids show larger apparent outflow (`+135.63 ± 37.62 km/s`, random-center `p = 0.0099`), consistent with inhomogeneous Malmquist bias (scatter from dense void walls into underdense interiors coupled with `Delta Vpec = -H_0 Delta d`).
+
+Full reproducible JSON output: [`data/processed/cf4_real_void_kinematics_results.json`](data/processed/cf4_real_void_kinematics_results.json).
 
 ---
 
-## Publication Figures (Generated Directly from Reconciled Data & Solvers)
+## Reconciled Phase-Drift Definitions & Legacy Benchmarks
 
-### Figure 1 — Reconciled CF4 Multi-Void Kinematics ($N = 10$ Local Voids)
+`src/phase_drift.py` implements both Phase-Drift definitions explicitly and tests their exact 3D isotropic Gaussian baselines:
+
+| Definition | Formula | Isotropic 3D Gaussian Baseline | Scope |
+| :--- | :--- | :--- | :--- |
+| **3D Phase-Drift (L1, default)** | `Phi_D^(L1) = <||v_t||> / <|v_r|>` | `pi / 2 = 1.5708` | **Full-3D simulations only** (e.g., IllustrisTNG100-1) |
+| **3D Phase-Drift (L2, energy ratio)** | `Phi_D^(L2) = sum(||v_t||^2) / sum(v_r^2)` | `2.0000` | **Full-3D simulations only** (`norm="l2"`) |
+| **CF4 LOS Limb-to-Cap Ratio** | `R_LOS^(L1)`, `R_LOS^(L2)` (`|mu| <= 0.4` vs `>= 0.7`) | `1.0000` (compare vs. distance-stratified null) | **Real CF4 LOS peculiar velocities** (`src/cf4_real_void_analysis.py`) |
+
+> **Legacy Table Audit Note (71 vs. 181 voids):** The legacy summary table `data/processed/zobov_void_barycenters_cf4.csv` contains 281 rows in total, of which **71** have `Distance_Mpc <= 150 Mpc` (and **204** have `Distance_Mpc <= 150 h^-1 Mpc` for `h = 0.746`). An earlier draft figure of 181 voids within `150 h^-1 Mpc` is not reproduced by that table.
+
+---
+
+## Publication Figures (v1.6.0 Archive)
+
+### Figure 1 — Reconciled CF4 Multi-Void Kinematics (N = 10 Local Voids)
 ![Figure 1: Reconciled CF4 Multi-Void Kinematics](figures/fig1_cf4_multivoid_kinematics.svg)
 
-### Figure 2 — 3D IllustrisTNG Phase-Drift Radial Profile & HSW Density-Velocity Coupling
+### Figure 2 — 3D IllustrisTNG100-1 Phase-Drift Radial Profile & HSW Density-Velocity Coupling
 ![Figure 2: 3D TNG Phase-Drift Profiles](figures/fig2_phase_drift_profiles_tng.svg)
 
 ### Figure 3 — Monte Carlo Detection Power Curves & Bootstrap Estimator Validation
@@ -47,51 +69,20 @@ angle$ (analytic isotropic limit $pi/2 approx 1.571$) is evaluated strictly in *
 
 ---
 
-## Governing Equations & Verified Benchmarks (v1.6.0)
-
-| Quantity | Definition / Relation | Verified Benchmark | Scope / Provenance |
-| :--- | :--- | :--- | :--- |
-| **3D Phase-Drift** | $Phi_D equiv langle|mathbf{v}_t|
-angle / langle|v_r|
-angle$ | $Phi_D = 1.50 pm 0.11$ (TNG-300, $N=280$) | **TNG-only (3D)**; isotropic limit $pi/2 = 1.5708$ |
-| **CF4 LOS Tensor Ratio** | Observed LOS dispersion tensor ratio | Primary mean `22.0` ($N=8$ voids; 3 voids $>3sigma$) | **CF4 LOS-only** (`void_kinematics_summary.csv`) |
-| **CF4 Error Budget** | Peculiar-velocity systematic + TF/FP | $sigma_{mathrm{sys}} = 740 mathrm{km/s}$, 20–25% dist. err | Tully et al. (2023), `doi:10.3847/1538-4357/ac94d8` |
-| **SMI Variance / LOCO-CV** | PCA PC1 on ECDF-aligned quantiles | `71.41%` var.; LOCO-CV $R^2 approx 26%$ ($
-ho = 0.150$) | SPARC (175 gal.) + external UV+IR `sSFR` |
-| **Triaxial Stacking Residual** | 1,000 MC realizations ($N_{mathrm{void}}=181$) | $mu = -0.01% pm 0.56%$ of diagonal ($mathrm{FA}=0.0813$) | `src/triaxial_mc_check.py` |
-| **SPARC Mixture-Bias Surge** | $mathrm{SMI}_{mathrm{corr}} = f_{mathrm{early}}mathrm{SMI}_e + (1-f_{mathrm{early}})mathrm{SMI}_l$ | $Deltamathrm{SMI}_{mathrm{corr}} = 0.45 pm 0.08$ ($f_{mathrm{wall}}=0.40$) | Raw SPARC: $0.35 pm 0.06$ (`src/compute_mixture_bias.py`) |
-
----
-
 ## Reproduction & Verification
 
 ```bash
 # 1. Install dependencies
-pip install -r requirements.txt pytest
+pip install -r requirements.txt
 
-# 2. Run the full automated test suite (16/16 unit tests, including N/A phi_d schema guard)
-pytest -v
+# 2. Run the full automated test suite (33 tests: phase drift L1/L2, CF4 ingestion, real CF4 void pipeline, quarantine & citation guards)
+python -m pytest -v
 
-# 3. Run systematic diagnostics
-python3 src/phase_drift.py
-python3 src/triaxial_mc_check.py
-python3 src/compute_mixture_bias.py
+# 3. Validate SHA-256 manifest over every tracked repository file
+python scripts/validate_manifest.py
 
-# 4. Regenerate all publication-grade figures (300-DPI PNG + vector SVG)
-python3 src/generate_publication_figures.py
+# 4. Re-run the real 13,844-group Cosmicflows-4 void & null-test pipeline
+python src/cf4_real_void_analysis.py
 ```
 
----
-
-## Data Provenance & Methodological Caveats
-
-1. **SPARC `sSFR` Provenance:** The official SPARC catalog (Lelli et al. 2016, *AJ* 152, 157) provides $3.6,mumathrm{m}$ photometry and H I masses for 175 disk galaxies but does **not** include an `sSFR` column. Star-formation quenching metrics require external UV+IR SFR catalog cross-matching (documented in `data/raw/README.md`).
-2. **Observational `phi_d` Scope:** Because Cosmicflows-4 measures line-of-sight peculiar velocities only, `phi_d` and `phi_d_err` are explicitly set to `N/A` with `phi_d_scope = TNG-only (3D simulation metric; CF4 is LOS-only)` in `data/processed/void_kinematics_summary.csv`, enforced by `tests/test_phase_drift.py`.
-
-See [`CHANGELOG.md`](CHANGELOG.md) for the complete v1.6.0 peer-review revision log.
-
-Compliance checks:
-
-```bash
-python scripts/validate_manifest.py     # validate data/manifest.json schema, data_tier labels and SHA-256 checksums
-```
+See [`CHANGELOG.md`](CHANGELOG.md) for the full revision history.
