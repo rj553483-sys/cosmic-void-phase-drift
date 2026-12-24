@@ -16,9 +16,10 @@
     "documentation": "Repository documentation, licensing, citation, or dependency/build metadata."
   },
   "notes": [
-    "data_tier: no file in this repository is raw CF4 or IllustrisTNG300 data. All processed tables are summary-tier.",
+    "data_tier: before 2026-12-24 no file in this repository was raw CF4 or IllustrisTNG300 data; since then data/external/cf4_groups_dist_le_150mpc.csv holds a raw-tier public CF4 group slice (see note below). All processed void tables remain summary-tier.",
     "Raw Cosmicflows-4 + IllustrisTNG300 ingestion is required before an MNRAS/ApJ submission (see README Scope & Status).",
-    "Coverage: every tracked file in this repository is listed except data/manifest.json itself (a manifest cannot checksum itself). Historical drafts are retained, not deleted, and labelled archival_draft / legacy_config."
+    "Coverage: every tracked file in this repository is listed except data/manifest.json itself (a manifest cannot checksum itself). Historical drafts are retained, not deleted, and labelled archival_draft / legacy_config.",
+    "2026-12-24: data/external/cf4_groups_dist_le_150mpc.csv is the first raw-tier file in this repository (public VizieR CF4 group catalog, distance-limited). The processed void tables remain summary-tier; void finding has not yet been re-run on the raw CF4 slice."
   ],
   "files": [
     {
@@ -87,8 +88,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c6073a88cff1ae9d0f7c15ba45eab3e10a1f66cd311c1d64a7f0573d10c31be6",
-      "bytes": 3183,
+      "sha256": "709fcd6627348509403061a15df16e9368a4af5e339fcdb3541b6cd6bf58d836",
+      "bytes": 4975,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository changelog."
@@ -388,6 +389,46 @@
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Zenodo deposition metadata (.zenodo.json)."
+    },
+    {
+      "path": "data/external/cf4_groups_dist_le_150mpc.csv",
+      "sha256": "cf129182d1af9947c97f54c217acc59fc2d93331b114ab1f1f2d0372d678d057",
+      "bytes": 1333915,
+      "dataset_version": "v1.6.0",
+      "data_tier": "raw",
+      "description": "Cosmicflows-4 group catalog slice (VizieR J/ApJ/944/94/groups; Tully et al. 2023): 13,844 groups with Dist <= 150 Mpc, values copied verbatim from VizieR."
+    },
+    {
+      "path": "data/external/cf4_groups_provenance.json",
+      "sha256": "e66b22e4d4a27f42109d03a08d8e24797b51f0fe0ac80e2c0f4f40534afd01fa",
+      "bytes": 2327,
+      "dataset_version": "v1.6.0",
+      "data_tier": "metadata",
+      "description": "Provenance for the CF4 slice: VizieR query URL, UTC download timestamp, raw and slice SHA-256 checksums, row counts and column units."
+    },
+    {
+      "path": "data/peer_benchmarks.json",
+      "sha256": "5424c403da748a9f529cc996acf596d4ab51746cb1a498bc464033f18d499a8b",
+      "bytes": 7049,
+      "dataset_version": "v1.6.0",
+      "data_tier": "metadata",
+      "description": "Published peer-reviewed benchmark values (with DOIs) for void velocity profiles, void-galaxy RSD and Cosmicflows-4 peculiar velocities, plus peer software URLs."
+    },
+    {
+      "path": "scripts/fetch_cosmicflows4.py",
+      "sha256": "aeeb05636d17ef53cb86e2dc0890aaf1f34d0e5dc1310c73d35e606269fc4774",
+      "bytes": 9094,
+      "dataset_version": "v1.6.0",
+      "data_tier": "code",
+      "description": "Reproducible fetch/parse script for the public VizieR Cosmicflows-4 group catalog."
+    },
+    {
+      "path": "tests/test_cf4_ingestion.py",
+      "sha256": "bdbd3627cc599b3eb7fe6cd61f962f2e479f7ba699658c89f8d7b44af6a67384",
+      "bytes": 4644,
+      "dataset_version": "v1.6.0",
+      "data_tier": "code",
+      "description": "Unit tests for the CF4 ingestion parser, committed slice checksums and the peer-benchmark schema."
     }
   ]
 }

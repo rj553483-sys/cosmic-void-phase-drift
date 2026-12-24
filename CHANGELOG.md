@@ -1,5 +1,15 @@
 # Changelog
 
+## Cosmicflows-4 Public Data Ingestion & Peer Benchmarks - 2026-12-24
+
+- Added `scripts/fetch_cosmicflows4.py` (standard library only): downloads the public Cosmicflows-4 group catalog (VizieR `J/ApJ/944/94/groups`, Tully et al. 2023, ApJ 944, 94, doi:10.3847/1538-4357/ac94d8), parses the VizieR ASU TSV, and writes a documented distance-limited slice plus provenance.
+- Added `data/external/cf4_groups_dist_le_150mpc.csv`: **raw-tier** public CF4 group data, 13,844 of 38,053 VizieR rows with `Dist <= 150 Mpc`, 16 columns copied verbatim (positions, `DMzp`, `Dist`, `V3k`, `Vpec`, supergalactic coordinates). Downloaded 2026-12-24T16:18:03Z from the VizieR CfA mirror (the CDS main host returned HTTP 404 from the build environment). Slice SHA-256 `cf129182d1af9947c97f54c217acc59fc2d93331b114ab1f1f2d0372d678d057`.
+- Added `data/external/cf4_groups_provenance.json`: exact query URL, UTC timestamp, raw-response SHA-256, a timestamp-independent content SHA-256 (VizieR stamps each response with the query date), and slice SHA-256/size/row count.
+- Added `data/peer_benchmarks.json`: published benchmark values with DOIs from Tully et al. 2023, Hamaus et al. 2014, Hamaus et al. 2020, Nadathur et al. 2019/2020 and Courtois et al. 2023, plus verified peer software URLs (VIDE, REVOLVER, VAST, Cosmicflows API).
+- Added `tests/test_cf4_ingestion.py` (6 tests: parser fixture, distance cut, missing-column rejection, slice/provenance checksum, physical ranges and spot check, benchmark schema). Suite: 16 -> 22 tests.
+- `data/manifest.json` updated: every tracked file listed (51 entries; `data/manifest.json` itself excluded).
+- No existing analysis output, figure, or manuscript text was modified. The committed CF4 slice is the raw group catalog; no void finding has yet been run on it.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md` and a Zenodo DOI badge.

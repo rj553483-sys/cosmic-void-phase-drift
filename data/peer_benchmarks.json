@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Published peer-reviewed benchmark values for cosmic-void velocity/velocity-profile analyses and Cosmicflows-4 peculiar velocities, recorded for comparison with this repository. Every value was transcribed from the cited paper (journal record via Crossref and/or arXiv full text). No value here is a result of this repository.",
+  "compiled": "2026-12-24",
+  "benchmarks": [
+    {
+      "id": "tully2023_cf4",
+      "citation": "Tully, Kourkchi, Courtois et al. 2023, Cosmicflows-4, ApJ 944, 94",
+      "doi": "10.3847/1538-4357/ac94d8",
+      "arxiv": "2209.11238",
+      "peer_reviewed": true,
+      "topic": "Cosmicflows-4 distance and peculiar-velocity catalog",
+      "values": [
+        {
+          "quantity": "galaxies_with_distances",
+          "value": 55877,
+          "unit": "galaxies",
+          "source_location": "abstract"
+        },
+        {
+          "quantity": "groups",
+          "value": 38065,
+          "unit": "groups",
+          "source_location": "abstract",
+          "note": "The paper body and Fig. 20 caption state 38,057 groups; VizieR J/ApJ/944/94/groups lists 38,053 rows."
+        },
+        {
+          "quantity": "groups_table3_body_text",
+          "value": 38057,
+          "unit": "groups",
+          "source_location": "Section on Table 3 and Fig. 20 caption"
+        },
+        {
+          "quantity": "H0",
+          "value": 74.6,
+          "uncertainty": 0.8,
+          "unit": "km/s/Mpc",
+          "source_location": "abstract",
+          "note": "statistical error; abstract also quotes a potential systematic of ~3 km/s/Mpc"
+        },
+        {
+          "quantity": "FP_TF_per_target_distance_accuracy",
+          "value": "20-25%",
+          "unit": "percent",
+          "source_location": "discussion of FP and TF methodologies",
+          "note": "paper states uncertainties at redshifts 0.05c-0.1c are 3000-7500 km/s"
+        }
+      ]
+    },
+    {
+      "id": "hamaus2014_velocity_profile",
+      "citation": "Hamaus, Sutter, Wandelt 2014, Universal Density Profile for Cosmic Voids, Phys. Rev. Lett. 112, 251302",
+      "doi": "10.1103/PhysRevLett.112.251302",
+      "arxiv": "1403.5499",
+      "peer_reviewed": true,
+      "topic": "universal void density profile and linear-theory void velocity profile (LambdaCDM N-body simulations)",
+      "values": [
+        {
+          "quantity": "linear_theory_velocity_profile",
+          "value": "v_v(r) = -(1/3) * Omega_m^gamma * H * r * Delta(r)",
+          "unit": "relation (Eq. 4)",
+          "source_location": "Eq. (4)",
+          "note": "radial outflow velocity tied to the enclosed density contrast Delta(r); void velocities are radially directed in the stacked/averaged profile"
+        }
+      ]
+    },
+    {
+      "id": "hamaus2020_boss_voids",
+      "citation": "Hamaus, Pisani, Choi, Lavaux, Wandelt, Weller 2020, Precision cosmology with voids in the final BOSS data, JCAP 12, 023",
+      "doi": "10.1088/1475-7516/2020/12/023",
+      "arxiv": "2007.07895",
+      "peer_reviewed": true,
+      "topic": "void-galaxy cross-correlation, redshift-space distortions and velocity profiles in BOSS DR12",
+      "values": [
+        {
+          "quantity": "f_over_b",
+          "value": 0.54,
+          "uncertainty": 0.091,
+          "unit": "dimensionless",
+          "source_location": "abstract",
+          "note": "full void sample, mean redshift z = 0.51"
+        },
+        {
+          "quantity": "DA_H_over_c",
+          "value": 0.588,
+          "uncertainty": 0.004,
+          "unit": "dimensionless",
+          "source_location": "abstract",
+          "note": "full void sample, mean redshift z = 0.51"
+        }
+      ]
+    },
+    {
+      "id": "nadathur2019_boss_void_galaxy",
+      "citation": "Nadathur, Carter, Percival, Winther 2019, Beyond BAO: Improving cosmological constraints from BOSS data with measurement of the void-galaxy cross-correlation, Phys. Rev. D 100, 023504",
+      "doi": "10.1103/PhysRevD.100.023504",
+      "arxiv": "1904.01030",
+      "peer_reviewed": true,
+      "topic": "anisotropic void-galaxy cross-correlation with velocity-field reconstruction (BOSS DR12 CMASS)",
+      "values": [
+        {
+          "quantity": "DA_H_over_c",
+          "value": 0.4367,
+          "uncertainty": 0.0045,
+          "unit": "dimensionless",
+          "source_location": "abstract",
+          "note": "z = 0.57"
+        },
+        {
+          "quantity": "f_sigma8",
+          "value": 0.501,
+          "uncertainty": 0.051,
+          "unit": "dimensionless",
+          "source_location": "abstract",
+          "note": "voids alone, z = 0.57"
+        }
+      ]
+    },
+    {
+      "id": "nadathur2020_eboss_lrg_voids",
+      "citation": "Nadathur, Woodfinden, Percival et al. 2020, The completed SDSS-IV eBOSS: geometry and growth from the anisotropic void-galaxy correlation function in the LRG sample, MNRAS 499, 4140-4157",
+      "doi": "10.1093/mnras/staa3074",
+      "peer_reviewed": true,
+      "topic": "void-galaxy correlation function, geometry and growth (eBOSS LRG)",
+      "values": []
+    },
+    {
+      "id": "courtois2023_cf4_velocity_field",
+      "citation": "Courtois, Dupuy, Guinet et al. 2023, Gravity in the local Universe: Density and velocity fields using CosmicFlows-4, A&A 670, L15",
+      "doi": "10.1051/0004-6361/202245331",
+      "arxiv": "2211.16390",
+      "peer_reviewed": true,
+      "topic": "3D reconstruction of the local density and velocity fields from CF4 peculiar velocities",
+      "values": [
+        {
+          "quantity": "bulk_flow_at_300Mpc",
+          "value": 230,
+          "uncertainty": 136,
+          "unit": "km/s",
+          "source_location": "abstract"
+        },
+        {
+          "quantity": "f_sigma8_grouped_cf4",
+          "value": 0.36,
+          "uncertainty": 0.05,
+          "unit": "dimensionless",
+          "source_location": "abstract"
+        },
+        {
+          "quantity": "f_sigma8_ungrouped_cf4",
+          "value": 0.38,
+          "uncertainty": 0.04,
+          "unit": "dimensionless",
+          "source_location": "abstract"
+        }
+      ]
+    }
+  ],
+  "peer_software": [
+    {
+      "name": "VIDE (Void IDentification and Examination toolkit)",
+      "url": "https://bitbucket.org/cosmicvoids/vide_public",
+      "note": "public VIDE pipeline; enhanced ZOBOV watershed void finder"
+    },
+    {
+      "name": "REVOLVER",
+      "url": "https://github.com/seshnadathur/Revolver",
+      "note": "real-space void locations from survey reconstruction; ZOBOV and voxel void finders; GPL-3.0"
+    },
+    {
+      "name": "VAST (Void Analysis Software Toolkit)",
+      "url": "https://github.com/DESI-UR/VAST",
+      "note": "VoidFinder (sphere-growing) and V^2 (ZOBOV-based watershed); BSD-3-Clause; Zenodo 10.5281/zenodo.7186981"
+    },
+    {
+      "name": "Cosmicflows Distance-Velocity API",
+      "url": "https://github.com/ekourkchi/Cosmicflows_API",
+      "note": "Python client for the EDD CF4 distance/velocity calculator (API key required since October 2026)"
+    }
+  ]
+}
