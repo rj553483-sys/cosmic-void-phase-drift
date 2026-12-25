@@ -1,11 +1,18 @@
 # Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids
 
-[![Version](https://img.shields.io/badge/version-v1.7.0-1B365D.svg)](CHANGELOG.md)
+## Scope & Limitations
+
+> **(a) Claim tested:** whether the line-of-sight dispersion-tensor and SMI-gradient procedures behave consistently on the N = 10 local Cosmicflows-4 voids (a pilot/methodology audit) and on the real CF4 group catalog pipeline in `src/cf4_real_void_analysis.py`.  
+> **(b) Not proven:** the N = 10 local sample is a pilot/methodology audit, not a population-level anisotropy detection; 3D phase-drift ΦD is scoped to IllustrisTNG mocks, and CF4 provides line-of-sight velocities only.  
+> **(c) Would falsify it:** a larger, independently selected void sample whose LOS tensor ratios are consistent with the ΛCDM mock baseline, or a failure of the pipeline to reproduce `data/processed/void_kinematics_summary.csv`.  
+
+
+[![Version](https://img.shields.io/badge/version-v1.7.1-1B365D.svg)](CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/pytest-33%2F33%20passing-009E73.svg)](tests/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/cosmic-void-phase-drift/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610721.svg)](https://doi.org/10.5281/zenodo.25610721) | Concept DOI: [10.5281/zenodo.22011409](https://doi.org/10.5281/zenodo.22011409) | OSF: [10.17605/OSF.IO/PXGTA](https://doi.org/10.17605/OSF.IO/PXGTA)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22011409.svg)](https://doi.org/10.5281/zenodo.22011409) | Concept DOI: [10.5281/zenodo.22011409](https://doi.org/10.5281/zenodo.22011409) | OSF: [10.17605/OSF.IO/PXGTA](https://doi.org/10.17605/OSF.IO/PXGTA)
 
 > **Manuscript:** *Kinematic Phase-Drift and Galaxy Structural Maturation in Cosmic Voids* (Version 1.6.0 manuscript + v1.7.0 Real CF4 Observational Remediation)  
 > **Author:** Jacob James Rasmussen (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523), Independent Researcher, Wisconsin, USA)
@@ -17,7 +24,7 @@
 > **Tier 1 — Real Cosmicflows-4 Observational Pipeline + Methodological Reproducibility.** This repository now includes the **raw-tier public Cosmicflows-4 group catalog** (`data/external/cf4_groups_dist_le_150mpc.csv`, 13,844 groups with `Dist <= 150 Mpc`, fetched verbatim from VizieR `J/ApJ/944/94/groups`, Tully et al. 2023) and a deterministic, selection-function- and Zone-of-Avoidance-corrected 3D spherical-underdensity void finder and LOS peculiar-velocity null-test pipeline (`src/cf4_real_void_analysis.py`).  
 > **Validity boundary:** Raw **IllustrisTNG100-1** simulation snapshots and external UV+IR SPARC `sSFR` tables are not bundled here; legacy synthetic benchmark scripts (`src/run_dwall_lococv_.py`, `src/download_tng_data_.py`, `src/verify_coordinate_matching_.py`) are explicitly **quarantined** (requiring `--allow-synthetic`) so synthetic data never masquerades as real observations. Provenance and `data_tier` labels for every tracked file are enforced by `data/manifest.json`.
 
-> **Licensing:** Source code (Python, scripts) and configuration files are released under the Apache License 2.0 ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under Apache 2.0.
+> **Licensing:** Source code (Python, scripts) and configuration files are released under the Apache License 2.0 ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are licensed under CC BY 4.0 ([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)).
 
 ---
 

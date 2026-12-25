@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.1 — 2026-12-24 (Batch 2 checklist)
+
+- Added the published manuscript source under paper/published_build/. Framed the N = 10 local CF4 voids as a pilot/methodology audit. Confirmed table and caption symbols render as Lambda-CDM, +/-1 sigma, and 3 sigma (no ACDM or +/- text corruption in the PDF). Updated the manuscript version label to 1.7.1. Added REPRODUCIBILITY.md, LICENSE-CC-BY-4.0.txt, and a README Scope & Limitations box.
+
+
 All notable changes to this project will be documented in this file.
 
 ## Portability Fix: src/verify_coordinate_matching_.py - 2026-12-24

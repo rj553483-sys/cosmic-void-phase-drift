@@ -89,16 +89,16 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "bd5de0769f3e3f5f3dec5bff7b5dc26e95266f4334d6d694c3ca5b52d8076d71",
-      "bytes": 5299,
+      "sha256": "099793f6e865ec0a3c44b67028d27792408016d6a42d338e96ea20060d518ba5",
+      "bytes": 5742,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository changelog."
     },
     {
       "path": "CITATION.cff",
-      "sha256": "f6c64b3c0958cdaf7f45f4d6fbdc049c173cb9ffbafbd433405f55d31aedfccf",
-      "bytes": 834,
+      "sha256": "89c4d43d8d1f2e0aa99acc77747cf84e2d93ddad90eba2740656799ca454e945",
+      "bytes": 832,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Citation metadata (license Apache-2.0)."
@@ -113,8 +113,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "aba576d4362eef92cbd0c20007b66a6beabfbe2718ebc12d3630cc9a954cb0ea",
-      "bytes": 7430,
+      "sha256": "78b6803c530a61f03500d28e3eb85354e5d236f4de65b2dd262c2bc8c0a8ba02",
+      "bytes": 8124,
       "dataset_version": "repository metadata",
       "data_tier": "documentation",
       "description": "Repository README."
@@ -153,8 +153,8 @@
     },
     {
       "path": "paper/main.tex",
-      "sha256": "b660e3121e176081f11335f6b7ff6db4da05f55694ebf4ecfd01d8b079ec85b1",
-      "bytes": 37632,
+      "sha256": "df75fcb2768548cb9367371398f7c9c0dfdd516b87f63d2509e217bcb7989306",
+      "bytes": 37598,
       "dataset_version": "2026-08-19 draft",
       "data_tier": "archival_draft",
       "description": "Earlier AASTeX draft retained for provenance (title: Evidence for Empirical Kinematic Signatures of Cosmic Void Boundaries)."

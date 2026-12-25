@@ -6,15 +6,15 @@ authors:
     orcid: "https://orcid.org/0009-0009-7084-6523"
     affiliation: "Independent Researcher, Wisconsin, USA"
 title: "Cosmic Void Phase Drift"
-version: "1.7.0"
+version: "1.7.1"
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/rj553483-sys/cosmic-void-phase-drift"
-doi: "10.5281/zenodo.25610721"
+doi: "10.5281/zenodo.22011409"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25610721"
-    description: "Zenodo archive of version 1.7.0 (this version)"
+    description: "Zenodo archive of the previous version 1.7.0"
   - type: doi
     value: "10.5281/zenodo.22011409"
     description: "Zenodo concept DOI (all versions)"
